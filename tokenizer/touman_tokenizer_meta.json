@@ -1,0 +1,15 @@
+{
+  "vocab_size": 65536,
+  "max_token_id": 65535,
+  "fits_uint16": true,
+  "pre_tokenizer_family": "qwen2",
+  "stop_token_ids": [
+    0,
+    2,
+    6
+  ],
+  "tokenizer_json_sha256": "83a6ca4c19d993f97b5a2e6aa0f957801114bcf58bda5c5f26039dcc223df604",
+  "train_sec": 146.34,
+  "corpus_mb": 500.33,
+  "llamacpp_pre_chkhsh": "800bd6ca50505203695f8f8b64a53a105ef921c527981e9f8ec4bc77ab53892f"
+}

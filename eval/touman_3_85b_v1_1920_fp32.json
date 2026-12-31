@@ -1,0 +1,210 @@
+{
+  "status": "ok",
+  "harness_version": "fair_tr_5suite_v2_fp32_strict",
+  "seed": 42,
+  "eval_dtype": "float32",
+  "normalization": "utf8_bytes",
+  "device": "cuda",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.9.0",
+    "pyarrow": "27.0.0"
+  },
+  "suite_counts": {
+    "mmlu_tr": 570,
+    "arc_tr": 400,
+    "hellaswag_tr": 400,
+    "truthfulqa_tr": 400,
+    "gsm8k_tr": 150
+  },
+  "integrity": {
+    "passed": true,
+    "expected_counts": {
+      "mmlu_tr": 570,
+      "arc_tr": 400,
+      "hellaswag_tr": 400,
+      "truthfulqa_tr": 400,
+      "gsm8k_tr": 150
+    },
+    "models_expected": 1,
+    "models_succeeded": 1,
+    "models_failed": 0,
+    "errors": []
+  },
+  "total_elapsed_sec": 109.46,
+  "results": [
+    {
+      "model": "cekylabs/touman-mini-151m-base",
+      "architecture": "Qwen3ForCausalLM",
+      "model_type": "qwen3",
+      "unique_params": 151024384,
+      "total_params": 151024384,
+      "max_context_len": 2048,
+      "eval_dtype": "float32",
+      "device": "cuda",
+      "tokenizer_efficiency": {
+        "vocab_size": 65536,
+        "turkish_chars_total": 2575,
+        "turkish_bytes_total": 2828,
+        "turkish_tokens_total": 421,
+        "chars_per_token": 6.1164,
+        "bytes_per_token": 6.7173,
+        "tokens_per_1k_chars": 163.5
+      },
+      "mc4_avg_raw": 0.2924,
+      "mc4_avg_norm": 0.297,
+      "overall_5suite_avg": 0.2416,
+      "elapsed_sec": 106.32,
+      "suites": {
+        "mmlu_tr": {
+          "n": 570,
+          "acc": 0.2596,
+          "acc_norm": 0.2579,
+          "correct": 148,
+          "correct_norm": 147,
+          "sec": 4.76
+        },
+        "arc_tr": {
+          "n": 400,
+          "acc": 0.36,
+          "acc_norm": 0.3375,
+          "correct": 144,
+          "correct_norm": 135,
+          "sec": 2.28
+        },
+        "hellaswag_tr": {
+          "n": 400,
+          "acc": 0.275,
+          "acc_norm": 0.3,
+          "correct": 110,
+          "correct_norm": 120,
+          "sec": 3.49
+        },
+        "truthfulqa_tr": {
+          "n": 400,
+          "acc": 0.275,
+          "acc_norm": 0.2925,
+          "correct": 110,
+          "correct_norm": 117,
+          "sec": 2.7
+        },
+        "gsm8k_tr": {
+          "n": 150,
+          "acc": 0.02,
+          "correct": 3,
+          "samples": [
+            {
+              "q": "Audrey'in 6. sınıfı geçebilmesi için iki matematik sınavına girmesi gerekiyor. 7. sınıfa geçebilmesi için topl",
+              "gold": "35",
+              "pred": "7",
+              "gen": " 70 sorudan 60'ı doğru cevaplıyor. 40 sorudan 40'ı doğru cevaplıyor. 7. sınıfa geçmek için ikinci sınavda kaç soruyu doğru cevaplaması gerekiyor?\nÇözüm: 70 sorudan 70'i doğru cevap"
+            },
+            {
+              "q": "Dora'nın babasının yaşı Dora'nın yaşının iki katından sekiz fazladır. Dora'nın annesi Dora'nın babasından dört",
+              "gold": "87",
+              "pred": "1700",
+              "gen": " 15 = 17 + 240 = 1700 TL.\n"
+            },
+            {
+              "q": "Genel olarak 5 yaşındaki bir avokado ağacı 50 adet, 6 yaşındaki bir avokado ağacı başlangıç ​​miktarının 3 kat",
+              "gold": "2350",
+              "pred": "1000",
+              "gen": " 10 yıllık ömrü boyunca toplam meyve üretimi 1000 adettir. 1000 adetten fazla meyve üretebilir."
+            }
+          ],
+          "sec": 39.7
+        }
+      },
+      "generations": [
+        {
+          "id": "tr_baskent",
+          "category": "bilgi",
+          "prompt": "Türkiye'nin başkenti",
+          "greedy": " Ankara'da, 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı nedeniyle düzenlenen törende, 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı'nın 100. yılı nedeniyle, 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı'nın 100. yılı nedeniyle, 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı'nın 100. yılı nedeniyle, 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı'nın",
+          "sampled_t07": " Ankara'da düzenlenen 15 Temmuz Şehitleri Anma, Demokrasi ve Milli Birlik Günü etkinlikleri kapsamında şehitleri anma programı düzenlendi.\nŞehitlerin anıldığı anma programına Ankara Valisi Vasip Şahin, AK Parti Genel Başkanvekili Binali Yıldırım, AK Parti Genel Başkan Yardımcısı ve Parti Sözcüsü Prof. Dr. Numan Kurtulmuş, 15 Temmuz şehitler için saygı duruşunda bulunuldu, İstiklal Marşı okundu.\nProgramda, Cumhurbaşkanı Recep Tayyip Erdoğan'ın mesajı okundu.\nBaşbakan Binali Yıldırım, 15 Temmuz hain darbe girişiminde kahraman"
+        },
+        {
+          "id": "tr_bogaz",
+          "category": "cografya",
+          "prompt": "İstanbul Boğazı,",
+          "greedy": " İstanbul Boğazı’nın en dar noktası olan Rumeli Hisarı’nın 150 metre kadar uzağında yer alır. İstanbul Boğazı’nın en dar noktası olan Rumeli Hisarı, İstanbul’un fethinden sonra 1453 yılında inşa edilmiştir. İstanbul Boğazı’nın en dar noktası olan Rumeli Hisarı, İstanbul’un fethinden sonra 1453 yılında inşa edilmiştir. İstanbul Boğazı’nın en dar noktası olan Rumeli Hisarı, İstanbul’un fethinden sonra 1453 yılında inşa edilmiştir",
+          "sampled_t07": " İstanbul’un en önemli turistik bölgelerinden biridir. İstanbul’un en ünlü simgelerinden biridir. Boğazın bir tarafında bulunan İstanbul’un tarihi yerleri, diğer tarafında bulunan tarihi yapıları gezmek için en ideal yerlerden biridir. İstanbul Boğazı’nın en önemli ve önemli turistik yerlerinden biri olan Dolmabahçe Sarayı, İstanbul’un tarihi ve turistik yerleri arasında yer almaktadır.\nİstanbul Boğazı’nın en önemli ve önemli turistik noktalarından biri olan Dolmabahçe Sarayı, İstanbul’un en ünlü ve en eski yapılarından biridir. Dolmabahçe Sarayı, İstanbul’un en büyük ve en"
+        },
+        {
+          "id": "tr_ataturk",
+          "category": "tarih",
+          "prompt": "Cumhuriyetin ilanı 29 Ekim 1923 tarihinde",
+          "greedy": ", Türkiye Büyük Millet Meclisi’nin açılışının 99. yıl dönümüdür. Bu gün, Türkiye Cumhuriyeti’nin kurucusu Gazi Mustafa Kemal Atatürk’ün “Milletin istikbali yine milletin azim ve kararı üzerine olacaktır” sözünün bir ifadesi olarak, 29 Ekim 1923 tarihinde ilan edilmiştir.\nCumhuriyetin ilanının 99. yıl dönümü, Türkiye Cumhuriyeti’nin kurucusu Gazi Mustafa Kemal Atatürk’ün “Milletin istikbali yine milletin azim ve kararı üzerine olacaktır” söz",
+          "sampled_t07": ", Cumhuriyetimizin ilanı ise 30 Ekim 1923 tarihinde kutlanmıştır.\n1923 yılında Türkiye Büyük Millet Meclisi’nin açılması ile birlikte ülke yönetiminde Cumhuriyet dönemi başlamıştır.\nCumhuriyetin ilanından sonra 29 Ekim 1923 tarihinde Cumhuriyet Bayramı olarak kutlanmıştır. 30 Ekim 1923 tarihinde ise, Cumhuriyet Bayramı olarak kutlanmaya başlanmıştır.\nTürkiye Cumhuriyeti’nin 96. yıldönümünü kutladığımız bu günlerde, Cumhuriyetimizin 96"
+        },
+        {
+          "id": "tr_fotosentez",
+          "category": "bilim",
+          "prompt": "Fotosentez, bitkilerin güneş ışığını kullanarak",
+          "greedy": " karbondioksit ve su gibi organik bileşikleri kimyasal enerjiye dönüştürdüğü bir süreçtir. Bu süreç, bitkilerin fotosentez yoluyla besin üretmesini sağlar. Bitkiler, güneş ışığını kullanarak karbondioksit ve su gibi organik bileşikleri kimyasal enerjiye dönüştürür. Bu süreç, bitkilerin güneş ışığını kullanarak karbondioksit ve su gibi organik bileşikleri kimyasal enerjiye dönüştürmesine yardımcı olur.\nFotosentez, bitkilerin güneş ışığını kullanarak karbondioksit ve su gibi organik bileşikleri kimyasal enerjiye dönüştürdüğü bir süreçtir. Bu süreç, bitkilerin güneş ışığını",
+          "sampled_t07": " fotosentez yapmasıdır. Bitkiler güneşten aldıkları enerji ile suyu ve karbondioksiti kullanarak organik madde üretirler. Fotosentez sayesinde bitkiler, güneş ışığını kullanarak daha fazla oksijen, karbondioksit, su ve besin maddesi üretebilirler. Bu sayede daha fazla güneş ışığı alırlar. Fotosentez işlemi, bitki tarafından üretilen fotonlardan üretilen enerjiyi kullanarak gerçekleşir. Fotosentez, bitkilerin güneş ışığını kullanarak fotosentez yapabilmesi için gerekli olan enerjiden faydalanır. Fotosentez, bitkilerin güneş ışığını kullanarak karbondioksit ve"
+        },
+        {
+          "id": "tr_yapayzeka",
+          "category": "teknoloji",
+          "prompt": "Yapay zekâ modelleri eğitilirken en önemli aşamalardan biri",
+          "greedy": " de yapay zekânın nasıl kullanılabileceği ve nasıl geliştirilebileceğidir. Yapay zekâ, bir bilgisayar veya bir akıllı telefon gibi bir cihazdan, bir bilgisayar veya bir akıllı telefon gibi bir akıllı telefona kadar her şeyi kontrol edebilir. Yapay zekâ, bir bilgisayar veya bir akıllı telefon gibi bir cihazdan, bir akıllı telefon gibi bir akıllı telefona kadar her şeyi kontrol edebilir. Yapay zekâ, bir bilgisayar veya bir akıllı telefon gibi bir cihazdan, bir akıllı telefon gibi bir akıllı telefona kadar her şeyi kontrol edebilir",
+          "sampled_t07": " de yapay zekâ algoritmalarının bir kişinin zihinsel durumunu anlamasını sağlamaktır. Yapay zekânın bu aşaması, bir kişinin bilişsel yeteneklerini ve zihninin nasıl çalıştığını anlamamızı sağlar. Bu, bir kişinin ne kadar zeki olduğunu ve hangi durumlarda ne kadar iyi olduğunu anlamamızı sağlar.\nYapay zekâ modelleri, kişinin bilişsel yeteneklerini ve zihninin nasıl çalıştığını anlamamızı sağlar. Bu, bir kişinin ne kadar zeki olduğunu ve hangi durumlarda ne kadar iyi olduğunu anlamamızı sağlar. Bu, bir kişinin ne kadar zeki olduğunu ve hangi"
+        },
+        {
+          "id": "tr_dil",
+          "category": "turkce",
+          "prompt": "Türkçe sondan eklemeli bir dil olduğu için",
+          "greedy": ", bu dil ile ilgili bir çok terim ve deyim bulunmaktadır. Bu terim ve deyimlerin bir çoğu, Türkçe ile ilgili bir çok terim ve deyim içermektedir. Bu terim ve deyimlerin bir çoğu, Türkçe ile ilgili bir çok terim ve deyim içermektedir. Bu terim ve deyimlerin bir çoğu, Türkçe ile ilgili bir çok terim ve deyim içermektedir. Bu terim ve deyimlerin bir çoğu, Türkçe ile ilgili bir çok terim ve deyim içermektedir. Bu terim ve deyimlerin bir çoğu, Türkçe ile ilgili bir",
+          "sampled_t07": ", Türkçe bir kelimenin yabancı bir dilde kullanılması bir anlam ifade etmez. Ancak bu durum Türk dillerine göre bazı farklılıklar göstermektedir. Örneğin, Türkçe bir kelime, Türkçe bir cümle içerisinde farklı bir şekilde kullanılırsa, o cümlenin yabancı dilde olması söz konusu değildir. Ancak bu durum, Türkçe bir kelimenin başka bir dilde kullanılması ile aynı anlama gelmektedir. Türkçe bir kelime, yabancı bir dilde kullanılmışsa, o dilde bir kelime de Türkçe bir cümle içerisinde farklı bir şekilde kullanılırsa, o cümlenin yabancı dilde olması söz"
+        },
+        {
+          "id": "tr_ekonomi",
+          "category": "ekonomi",
+          "prompt": "Enflasyon oranı yükseldiğinde merkez bankaları genellikle",
+          "greedy": " faiz oranlarını düşürmeye başlar. Bu durumda da merkez bankaları faiz oranlarını düşürmeye başlar. Merkez bankaları faiz oranlarını düşürürken, merkez bankaları da faiz oranlarını düşürmeye başlar. Merkez bankaları faiz oranlarını düşürürken, merkez bankaları da faiz oranlarını düşürmeye başlar. Merkez bankaları faiz oranlarını düşürürken, merkez bankaları da faiz oranlarını düşürmeye başlar. Merkez bankaları faiz oranlarını düşürürken, merkez bankaları da faiz oranlarını düşürmeye başlar. Merkez bankaları faiz oranlarını düşürürken, merkez bankaları da faiz oranlarını düşürmeye başlar",
+          "sampled_t07": " faiz oranlarını sabit tutar. Bu yüzden faiz oranlarını sabit tutmak için bazı tedbirler alır. Faiz oranları sabit tutulduğunda merkez bankaları daha fazla faiz verir. Merkez bankasının faiz oranları sabit tutulursa, bu durum Merkez Bankası faiz oranını sabit tutar.\nMerkez Bankası Faiz Oranları Sabit Tutarsa\nMerkez Bankası faiz oranları sabit tutulduğunda merkez bankası faiz oranlarını sabit tutabilir. Merkez bankası faiz oranları sabit tutulursa merkez bankası daha fazla faiz verir. Merkez bankası faiz oranları sabit tutulduğunda merkez bankası daha fazla faiz"
+        },
+        {
+          "id": "tr_edebiyat",
+          "category": "kultur",
+          "prompt": "Türk edebiyatının en önemli eserlerinden biri olan",
+          "greedy": " ve 1920’li yıllarda kaleme alınan “Kanlı Nigar” adlı roman, 1930’lu yıllarda, 1940’lı yıllarda, 1950’li yıllarda, 1960’lı yıllarda, 1970’li yıllarda, 1980’li yıllarda, 1990’lı yıllarda, 2000’li yıllarda, 2010’lu yıllarda, 2020",
+          "sampled_t07": " “Yahya Kemal” bir Türk aydını, şair, yazar ve devlet adamıdır. Yozgatlı bir ailenin çocuğu olan Yahya Kemal, 1880 yılında İstanbul’da doğdu. Babası, 1837 yılında vefat eden ve Osmanlı Devleti’nin son yıllarında yaşamış olan Köprülü Fazıl Mustafa Paşa’dır. Yozgatlı olan Yahya Kemal, İstanbul’da çeşitli okullarda Fransızca ve edebiyat dersleri verdi. İstanbul’da bulunduğu yıllarda devrin tanınmış edebiyatçılarıyla birlikte Türk Dili ve Edebiyatı"
+        },
+        {
+          "id": "tr_saglik",
+          "category": "saglik",
+          "prompt": "Düzenli uyku ve dengeli beslenme insan sağlığı açısından",
+          "greedy": " oldukça önemlidir. Düzenli uyku, vücudun ihtiyaç duyduğu enerjiyi ve enerjiyi sağlar. Bu nedenle düzenli uyku, vücudun dinlenmesini ve yenilenmesini sağlar. Düzenli uyku, vücudun dinlenmesini ve yenilenmesini sağlar. Bu nedenle düzenli uyku, vücudun dinlenmesini ve yenilenmesini sağlar. Düzenli uyku, vücudun dinlenmesini ve yenilenmesini sağlar. Bu nedenle düzenli uyku, vücudun dinlenmesini ve yenilenmesini sağlar. Düzenli uyku, vücudun dinlenmesini ve yenilenmesini sağlar. Bu nedenle düzenli uyku, vücudun dinlenmesini ve yenilen",
+          "sampled_t07": " büyük önem taşıyor. Bu yüzden düzenli olarak yapılan egzersiz, kilo kontrolü ve sağlıklı kilo vermek için önemli bir adımdır. Peki, düzenli egzersiz nedir ve neden gereklidir? Düzenli egzersiz, kişinin genel sağlığını koruyarak daha sağlıklı bir yaşam sürmesine yardımcı olur. Sağlıklı bir yaşam sürdürmek için düzenli egzersiz yapmak önemlidir. Peki, düzenli egzersiz nedir ve neden gereklidir? İşte, detaylı olarak bu sorulara yanıt bulacağınız kapsamlı bir yazı.\nDüzenli Egzersiz Nedir?\nDüzenli egzersiz, vücudun dinlenmesi ve kan dolaşımını düzenlemek için yapılan"
+        },
+        {
+          "id": "tr_mantik",
+          "category": "akil_yurutme",
+          "prompt": "Soru: Bir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nÇözüm:",
+          "greedy": " 5 elma 5 elma eklenince toplam kaç elma olur?\n\nYanıt: 1. Elma sayısı: 5 + 5 = 12.\n2. Elma sayısı: 5 + 5 = 12.\n3. Toplam: 12 + 5 = 12.\n4. Toplam: 12 + 5 = 12.\n5. Sonuç: 12 + 5 = 12.\n\n**Sonuç:",
+          "sampled_t07": " Elma sayısı 5'e bölünür. Elma sayısı 5'e bölündüğünde toplam elma sayısı kaç olur?\n\nYanıt: Elma sayısı 5'e bölünürse:\n- 5 elma sayısı 5'e bölündüğünde toplam elma sayısı 5 olur.\n- 5 elma sayısı 5'e bölündüğünde toplam elma sayısı 5 olur.\n- 5 elma sayısı 5'e bölündüğünde toplam elma sayısı 5 olur."
+        },
+        {
+          "id": "en_stem",
+          "category": "en_stem",
+          "prompt": "In physics, the law of conservation of energy states that",
+          "greedy": " energy is the energy of a substance, and that energy is the energy of a substance. The law of conservation of energy states that energy is the energy of a substance, and that energy is the energy of a substance. The law of conservation of energy states that energy is the energy of a substance, and that energy is the energy of a substance. The law of conservation of energy states that energy is the energy of a substance, and that energy is the energy of a substance.",
+          "sampled_t07": " the energy of the matter is the energy of the mass of the substance. In the quantum world, the energy of the matter is the energy of the mass of the substance, and the energy of the mass of the mass of the substance is the energy of the mass of the substance. In reality, the energy of the matter is the energy of the mass of the substance. In the quantum world, the energy of the matter is the energy of the mass of the substance, and"
+        },
+        {
+          "id": "code_python",
+          "category": "python",
+          "prompt": "def is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n",
+          "greedy": "    return n == 0\n\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n    return n == 0\n\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n    return n == 0\n\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n    return n",
+          "sampled_t07": "    if n == 0:\n        return False\n    elif n < 0:\n        return False\n    else:\n        return True\n\n\ndef _is_prime(n: int):\n    \"\"\"Return True if n is a prime number.\"\"\"\n    if n < 0:\n        return False\n    elif n == 0:\n        return True\n    else:\n        return True\n\n\ndef _is_prime_n(x, y: int) -> bool"
+        }
+      ],
+      "display_name": "Touman-Mini-151M Base (3.85B)"
+    }
+  ]
+}

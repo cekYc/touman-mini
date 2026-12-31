@@ -1,0 +1,1 @@
+{%- for message in messages %}{{- '<|im_start|>' + message['role'] + '\n' }}{%- if message['role'] == 'assistant' and message.get('thinking') %}{{- '<think>\n' + message['thinking'] + '\n</think>\n' }}{%- endif %}{{- message['content'] + '<|im_end|>\n' }}{%- endfor %}{%- if add_generation_prompt %}{{- '<|im_start|>assistant\n' }}{%- endif %}

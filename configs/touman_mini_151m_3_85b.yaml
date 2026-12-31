@@ -1,0 +1,76 @@
+# Touman-Mini-151M-Base — Stage 1 (3.00B) & Stage 2 (+850M -> 3.85B) Configuration
+# Pure-JAX MXU-128 aligned Qwen3ForCausalLM isomorphic architecture (151,024,384 unique params)
+
+model:
+  name: touman-mini-151m-base
+  architecture: Qwen3ForCausalLM
+  vocab_size: 65536
+  d_model: 768
+  n_layers: 16
+  n_heads: 6
+  n_kv_heads: 2
+  d_head: 128
+  d_ff: 2048
+  max_seq_len: 2048
+  rope_theta: 50000.0
+  rms_norm_eps: 1.0e-6
+  qk_norm: true
+  tie_word_embeddings: true
+  bias: false
+  unique_parameters: 151024384
+  muon_2d_parameters: 100663296
+  adamw_parameters: 50361088
+
+stage1_pretraining:
+  target_tokens: 3000000000
+  total_steps: 5722
+  global_batch_tokens: 524288
+  microbatch_size: 16
+  grad_accum_steps: 16
+  seq_len: 2048
+  optimizer: muon_plus_adamw
+  peak_lr: 2.0e-3
+  schedule: wsd_1_minus_sqrt
+  warmup_steps: 286
+  stable_steps: 4292
+  decay_steps: 1144
+  weight_decay: 0.1
+  grad_clip_norm: 1.0
+  z_loss_weight: 1.0e-4
+  slices: ["slice_00", "slice_01", "slice_02"]
+  data_mix:
+    fineweb2_tr: 0.455
+    hplt2_tr: 0.250
+    wikipedia_tr: 0.075
+    fineweb_edu_en: 0.120
+    python_code_ast: 0.100
+
+stage2_midtraining_annealing:
+  init_from: stage1_3.00B_fp32_weights_only
+  target_tokens: 850000000
+  total_steps: 1621
+  global_batch_tokens: 524288
+  optimizer: muon_plus_adamw
+  peak_lr: 6.0e-4
+  schedule: wsd_1_minus_sqrt
+  warmup_steps: 100
+  stable_steps: 0
+  decay_steps: 1521
+  slices: ["slice_99", "slice_03"]
+  slice_weights: [0.353, 0.647]
+  mixing_strategy: per_microbatch_deficit_bresenham
+  slice_99_tokens_consumed: 299991040
+  slice_99_stream_reads: 300137520
+  slice_99_wrap_around_tokens: 90834
+  slice_03_tokens_consumed: 549879808
+  slice_99_hq_mix:
+    wikipedia_tr: 0.373
+    fineweb_edu_score_ge_3_5: 0.267
+    python_code_ast_disjoint: 0.213
+    turkish_educational_prose_disjoint: 0.148
+  cumulative_tokens: 3850000000
+
+future_10b_continuation:
+  compatible_base_checkpoints: ["touman_mini_3b/ckpt", "touman_mini_3_85b/ckpt"]
+  untouched_clean_slices: ["slice_04", "slice_05", "slice_06", "slice_07", "slice_08", "slice_09"]
+  untouched_clean_tokens: 6000000000

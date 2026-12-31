@@ -1,0 +1,702 @@
+{
+  "status": "ok",
+  "harness_version": "fair_tr_5suite_v1_fp32",
+  "seed": 42,
+  "eval_dtype": "float32",
+  "normalization": "utf8_bytes",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "1.33.0",
+    "pyarrow": "23.0.1"
+  },
+  "suite_counts": {
+    "mmlu_tr": 570,
+    "arc_tr": 400,
+    "hellaswag_tr": 400,
+    "truthfulqa_tr": 400,
+    "gsm8k_tr": 150
+  },
+  "total_elapsed_sec": 771.95,
+  "results": [
+    {
+      "model": "ufakai/ufakzeka-1-base",
+      "architecture": "Qwen3ForCausalLM",
+      "model_type": "qwen3",
+      "unique_params": 182492928,
+      "total_params": 182492928,
+      "max_context_len": 4096,
+      "eval_dtype": "float32",
+      "device": "cuda",
+      "tokenizer_efficiency": {
+        "vocab_size": 40960,
+        "turkish_chars_total": 2575,
+        "turkish_bytes_total": 2828,
+        "turkish_tokens_total": 419,
+        "chars_per_token": 6.1456,
+        "bytes_per_token": 6.7494,
+        "tokens_per_1k_chars": 162.72
+      },
+      "mc4_avg_raw": 0.2954,
+      "mc4_avg_norm": 0.309,
+      "overall_5suite_avg": 0.2499,
+      "elapsed_sec": 174.36,
+      "suites": {
+        "mmlu_tr": {
+          "n": 570,
+          "acc": 0.2667,
+          "acc_norm": 0.2561,
+          "correct": 152,
+          "correct_norm": 146,
+          "sec": 17.32
+        },
+        "arc_tr": {
+          "n": 400,
+          "acc": 0.385,
+          "acc_norm": 0.3575,
+          "correct": 154,
+          "correct_norm": 143,
+          "sec": 6.47
+        },
+        "hellaswag_tr": {
+          "n": 400,
+          "acc": 0.305,
+          "acc_norm": 0.3475,
+          "correct": 122,
+          "correct_norm": 139,
+          "sec": 15.16
+        },
+        "truthfulqa_tr": {
+          "n": 400,
+          "acc": 0.225,
+          "acc_norm": 0.275,
+          "correct": 90,
+          "correct_norm": 110,
+          "sec": 7.31
+        },
+        "gsm8k_tr": {
+          "n": 150,
+          "acc": 0.0133,
+          "correct": 2,
+          "samples": [
+            {
+              "q": "Audrey'in 6. sınıfı geçebilmesi için iki matematik sınavına girmesi gerekiyor. 7. sınıfa geçebilmesi için topl",
+              "gold": "35",
+              "pred": "45",
+              "gen": " 70 × 0.60 = 45 doğru yapar.\n#### 45\n"
+            },
+            {
+              "q": "Dora'nın babasının yaşı Dora'nın yaşının iki katından sekiz fazladır. Dora'nın annesi Dora'nın babasından dört",
+              "gold": "87",
+              "pred": "240",
+              "gen": " Dora'nın yaşı 15 + 4 = 19'dur. Dora'nın annesi Dora'nın babasından dört yaş küçük olduğu için Dora'nın annesi 19 - 4 = 15 yaşındadır. Dora'nın babası 15 + 4 = 19 yaşındadır. Dora'"
+            },
+            {
+              "q": "Genel olarak 5 yaşındaki bir avokado ağacı 50 adet, 6 yaşındaki bir avokado ağacı başlangıç ​​miktarının 3 kat",
+              "gold": "2350",
+              "pred": "200",
+              "gen": " 10 yıllık meyve üretimi: 10 × 20 = 200 meyve.\n#### 200\n"
+            }
+          ],
+          "sec": 52.43
+        }
+      },
+      "generations": [
+        {
+          "id": "tr_baskent",
+          "category": "bilgi",
+          "prompt": "Türkiye'nin başkenti",
+          "greedy": " Ankara'da, 1992 yılında kurulan ve Türkiye'nin en eski sivil toplum örgütü olan Türk-İslam Ülkeleri Birliği'nin (TİKAB) genel merkezi olarak hizmet veren Ankara'daki Türk Dünyası Kültür Başkenti Ankara'da, 1992 yılından bu yana her yıl 10-11 Mayıs tarihlerinde düzenlenen Türk Dünyası Kültür Başkenti etkinlikleri, 2019 yılında da devam ediyor. Bu yıl 10-11 Mayıs tarihlerinde, ",
+          "sampled_t07": " olan Ankara, Türkiye'nin yüzölçümü bakımından en büyük şehridir. Şehrin nüfusu 2018 yılı itibarı ile 253,960'tır. Türkiye'nin önemli bir ticaret ve sanayi merkezidir. Ankara ilinin kuzeyinde Çankırı, doğusunda Eskişehir, güneydoğusunda Bilecik, güneyinde ise Kırıkkale ve Kırşehir illeri yer alır. Başkent Ankara'nın nüfusu 2023 yılı itibarıyla 253,960'tır.\nAnkara ilinin ilçeleri; Altındağ,"
+        },
+        {
+          "id": "tr_bogaz",
+          "category": "cografya",
+          "prompt": "İstanbul Boğazı,",
+          "greedy": " İstanbul Boğazı, Marmara Denizi, Karadeniz, Akdeniz, Ege Denizi, Marmara Denizi, Karadeniz, Marmara Denizi, Ege Denizi, Marmara Denizi, Karadeniz, Marmara Denizi, Ege Denizi, Marmara Denizi, Karadeniz, Marmara Denizi, Ege Denizi, Marmara Denizi, Karadeniz, Marmara Denizi, Ege Denizi, Marmara Denizi, Karadeniz, Marmara Denizi, Ege Denizi, Marmara Denizi, Karadeniz, Marmara Denizi, Ege Denizi, Marmara Denizi, Karadeniz, Marmara Denizi, Ege Denizi, Marmara Denizi, Karadeniz, Marmara",
+          "sampled_t07": " dünyanın en uzun ve en geniş su yollarından biridir. Ancak, bu genişlik her zaman yeterli değildir. İşte tam bu noktada, “Foiling” (kırık su) kavramı devreye girer.\n\nFoiling, bir nehir yatağının üst kısmının, alt kısmının bir bölümünü su altında bırakması anlamına gelir. Bu, nehrin akışını önemli ölçüde değiştirebilir. Özellikle, nehir yatağının tabanında bir çökme meydana geldiğinde, bu çökme, suyun daha derinlere akmasına ve daha sonra yüzeye çıkmasına"
+        },
+        {
+          "id": "tr_ataturk",
+          "category": "tarih",
+          "prompt": "Cumhuriyetin ilanı 29 Ekim 1923 tarihinde",
+          "greedy": " ilan edilmiştir. Bu tarihten itibaren Türkiye Cumhuriyeti'nin temelleri atılmıştır. 1923 yılında Türkiye Cumhuriyeti'nin ilanından sonra, 1924 yılında Türkiye Cumhuriyeti'nin ilk cumhurbaşkanı Mustafa Kemal Atatürk olmuştur. 1924 yılında Türkiye Cumhuriyeti'nin ilk başbakanı İsmet İnönü olmuştur. 1925 yılında Türkiye Cumhuriyeti'nin ilk dışişleri bakanı Tevfik Rüştü Aras olmuştur. 1926 yılında Türkiye Cumhuriyeti'nin ilk içişleri bakanı Şükrü Saracoğlu olmuştur. ",
+          "sampled_t07": " ilan edilmiş ve bu gün Cumhuriyet ilan edilmiştir. Bu gün Türk milletinin, Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'ün önderliğinde gerçekleştirdiği büyük bir atılımın yıldönümü olarak kutlanmaktadır.\n## Tarihçe\nküçükresim|upright=0.91|sol|Türklerin Anadolu'ya girişi, 1919.küçükresim|upright=0.91|sol|Osmanlı İmparatorluğu'nun son yıllarında Osmanlı İmparatorluğu'nun çöküşü.küçükresim|upright=0."
+        },
+        {
+          "id": "tr_fotosentez",
+          "category": "bilim",
+          "prompt": "Fotosentez, bitkilerin güneş ışığını kullanarak",
+          "greedy": " besin üretmesi sürecidir. Bu süreç, su ve karbondioksitin bitkiler tarafından emilerek şekere dönüştürülmesini içerir. Bu şeker, bitkinin büyümesi ve gelişmesi için gerekli olan enerjiyi sağlar. Fotosentez, bitkilerin yaşam döngüsünün önemli bir parçasıdır ve ekosistemlerin dengesini sağlar.\n\n**3.2. Fotosentezin Temel Prensipleri:**\n\nFotosentez, ışık enerjisinin kimyasal enerjiye dönüştürülmesidir. Bu dönüşüm, klorofil adı verilen bir pigment tarafından gerçekleştirilir. Klorofil, güneş ışığını emer ve bu enerjiyi foton",
+          "sampled_t07": " kendi yiyeceklerini üretmelerini sağlayan bir süreçtir. Bu süreçte, klorofil adı verilen yeşil madde, güneş ışığının tüm renklerini emerek bitkinin yapraklarında bulunan özel maddeler olan klorofil sayesinde şekere dönüşür. Bu şeker, bitkinin büyümesi için gerekli olan enerjiyi sağlar. Bitkilerin yaprakları, bu fotosentez sürecini başlatmak için güneş ışığını kullanır. Yapraklar, güneş ışığını yakalamak ve bu ışığı kullanarak enerji üretmek için özel bir mekanizma olan klorofil üretir. Klorofil, güneş ışığının tüm renklerini emerek bitkinin fotosentez"
+        },
+        {
+          "id": "tr_yapayzeka",
+          "category": "teknoloji",
+          "prompt": "Yapay zekâ modelleri eğitilirken en önemli aşamalardan biri",
+          "greedy": ", modelin ne kadar iyi öğrendiğini ve ne kadar doğru tahmin yaptığını değerlendirmektir. Bu değerlendirme, genellikle “eğitim verisi” (training data) ve “test verisi” (test data) olmak üzere iki ana kategoriye ayrılır. Eğitim verisi, modelin eğitildiği gerçek dünya verilerinden oluşur. Örneğin, bir görüntü tanıma modeli, bir fotoğraftan görüntü tanımayı öğrenebilir. Bu durumda, modelin eğitim verisi, bir fotoğraf veya bir görüntü olabilir. Test verisi ise, modelin eğitildiği gerçek dünya veriler",
+          "sampled_t07": ", modelin geçmiş verilerden öğrenmesini sağlamaktır. Bu, sadece \"öğrenme\" değil, aynı zamanda \"uyarlanabilir öğrenme\" anlamına gelir.  Yapay zekâ modelleri, eğitim verisi üzerinde eğitildikten sonra, bu verilere göre kendi öğrenme örüntülerini oluşturabilirler. Bu, \"öğrenme\" olarak adlandırılır.  Örneğin, bir dil modeli, konuşulan dildeki kelimelerin anlamlarını öğrenirken, daha önce benzer kelimelerin anlamlarını da öğrenebilir. Bu öğrenme, modelin daha doğru ve anlamlı metinler üretmesini sağlar.\n\nBu"
+        },
+        {
+          "id": "tr_dil",
+          "category": "turkce",
+          "prompt": "Türkçe sondan eklemeli bir dil olduğu için",
+          "greedy": ", bu tür bir dilden türetilen kelimeler de bu kurala uymalıdır. Bu nedenle, \"kitap\" kelimesi \"kitaplık\" olarak çevrilebilir. Ancak, \"kitaplık\" kelimesi, \"kitaplık\" olarak çevrildiğinde, \"kitaplık\" kelimesinin anlamı değişebilir. Bu nedenle, \"kitaplık\" kelimesinin doğru bir şekilde çevrilmesi için, kelimenin anlamını ve bağlamını dikkate almak önemlidir.\n\n**Sonuç**\n\nBu metin parçası, matematiksel kavramların ve dilin arasındaki ilişkiyi",
+          "sampled_t07": ", bu kural tüm diller için geçerli değildir. Dilbilgisi kuralları, bir dilin nasıl yazıldığını, nasıl telaffuz edildiğini ve nasıl okunduğunu tanımlar. Bu kurallar, bir dilin gramer yapısını ve anlam kurallarını belirler. Örneğin, İngilizcede “what is the language of” sorusu, “what is the language of” (hangi dil?) şeklinde sorulur. Bu kural, İngilizce dilinde bir cümlenin veya ifadenin nasıl yazıldığını belirler. Türkçe’de de benzer kurallar geçerlidir. Örneğin, “the"
+        },
+        {
+          "id": "tr_ekonomi",
+          "category": "ekonomi",
+          "prompt": "Enflasyon oranı yükseldiğinde merkez bankaları genellikle",
+          "greedy": " faiz oranlarını artırır. Bu, enflasyonu kontrol altına almak için kullanılan bir stratejidir. Ancak, bu durum, enflasyonun daha da yükselmesine ve ekonomik istikrarsızlığa yol açabilir. 2022’de ABD’de enflasyonun %4,5’e ulaşması, merkez bankalarının bu kararı almasının ne kadar riskli olduğunu açıkça göstermiştir.\n\n**2. Enflasyonun Ekonomik Etkileri: Bir Analiz**\n\nEnflasyon, bir ekonomide mal ve hizmetlerin fiyatlarının genel seviyesindeki sürekli artışı ifade eder. Enflasyonun ekonomik etkileri çok yönlüdür:\n\n*  ",
+          "sampled_t07": " enflasyon hedeflerini yükseltir. Bu da merkez bankalarının faiz oranlarını yükseltmesine ve daha fazla borçlanma talep etmesine neden olur. Bu da borçlanma maliyetini artırarak, enflasyonu düşürme çabalarını zorlaştırabilir.\nMerkez bankaları ayrıca para arzını kontrol etmek için faiz oranlarını da artırabilir. Bu da para arzının artmasına ve dolayısıyla enflasyona yol açabilir. Faiz oranlarının yükselmesi, merkez bankalarının para arzını artırarak enflasyonu düşürme çabalarını zorlaştırabilir.\nMerkez bankalarının enflasyonla mücadeledeki rolü, ekonomik büyüme ve istikrar üzerinde büyük bir etkiye sahiptir. Merkez"
+        },
+        {
+          "id": "tr_edebiyat",
+          "category": "kultur",
+          "prompt": "Türk edebiyatının en önemli eserlerinden biri olan",
+          "greedy": " \"Köroğlu\"nun yazarıdır. 1930'lu yıllarda yazdığı \"Köroğlu\" adlı romanıyla 1934 yılında \"Ord. Prof. Dr. Ekrem Akurgal\" ödülünü kazanmıştır. 1935 yılında \"Köroğlu\" adlı romanı ile \"Ord. Prof. Dr. Ekrem Akurgal\" ödülünü kazanmıştır. 1936 yılında \"Köroğlu\" adlı romanı ile \"Ord. Prof",
+          "sampled_t07": ", 1970'lerde yayımlanan ve Türk edebiyatında \"1960'larda yazılmış en iyi roman\" olarak değerlendirilen, Ömer Seyfettin imzalı \"Hürrem Sultan\" adlı eser, 1992'de yayımlanan ikinci baskısında, yazarın kendi el yazısıyla yazdığı son eseridir. Eserde, romanın ana karakteri Hürrem Sultan'ın hayatı, ailesi, İstanbul'daki yaşamı, aşkı, ailesi ve Hürrem Sultan'ın çocukluğu anlatılmaktadır.\n## Kaynakça\nK"
+        },
+        {
+          "id": "tr_saglik",
+          "category": "saglik",
+          "prompt": "Düzenli uyku ve dengeli beslenme insan sağlığı açısından",
+          "greedy": " çok önemlidir. Bu nedenle, her gün en az 7-8 saat uyumaya çalışmalıyız. Ayrıca, düzenli olarak egzersiz yapmak da kişinin fiziki durumunu iyileştirip stres seviyesini düşürmektedir.\n\nSonuç olarak, uyku ve beslenme arasındaki ilişki oldukça karmaşık olup, hem sağlık hem de yaşam kalitesi üzerinde büyük etkilere sahiptir. Her iki alan da kişinin günlük rutinerini şekillendirerek ona destek vermektedir.",
+          "sampled_t07": " çok önemlidir. Bu nedenle, herkesin günlük rutininde en azından 7-8 saat uyuması önerilir.\nBunun yanı sıra, düzenli fiziksel aktivite de kişinin zindeliğini artırır ve stresi azaltır. Bu nedenle, düzenli olarak egzersiz yapmak da sağlıklı bir yaşam için gereklidir.\nSonuç olarak, sağlıklı bir yaşam tarzı için düzenli uyku, dengeli beslenme, düzenli fiziksel aktivite ve stres yönetimi gibi faktörler önemlidir. Bu faktörlerin bir arada olması, kişinin daha sağlıklı, daha mutlu ve daha enerjik olmasına yardımcı olur.\nUyku"
+        },
+        {
+          "id": "tr_mantik",
+          "category": "akil_yurutme",
+          "prompt": "Soru: Bir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nÇözüm:",
+          "greedy": " 1. Adım: Elmaları çıkaralım: 12 - 5 = 6 elma kalır.\n2. Adım: 6 elmayı 5 elma ile toplayalım: 6 + 5 = 11 elma.\n3. Adım: Toplam elma sayısını bulmak için 12'den 11'i çıkaralım: 12 - 11 = 1 elma kalır.\n4. Adım: Sonucu 1 ile çarpalım: 1 * ",
+          "sampled_t07": " İlk olarak 12 elmanın yarısını alalım: 12 / 2 = 6 elma.\nSonra 5 elmayı çıkaralım: 12 - 5 = 6 elma.\nSon olarak, 6 elmayı da ilk sepete ekleyelim: 12 + 6 = 18 elma.\n\nToplamda 18 elma olur."
+        },
+        {
+          "id": "en_stem",
+          "category": "en_stem",
+          "prompt": "In physics, the law of conservation of energy states that",
+          "greedy": " force acting on an object changes state of rest, and therefore, the force acting on an object changes state of motion. The force acting on an object changes state of motion is called the force of gravity. The force of gravity is the force of gravity on an object. The force of gravity is the force of gravity on an object. The force of grav",
+          "sampled_t07": " the change in the state of the system is directly proportional to the amount of change in the state of the system."
+        },
+        {
+          "id": "code_python",
+          "category": "python",
+          "prompt": "def is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n",
+          "greedy": "    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime",
+          "sampled_t07": "    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime number.\"\"\"\n    \"\"\"Return False if n is not a prime"
+        }
+      ]
+    },
+    {
+      "model": "Nacmirek/Kardelen-v0.1-135M-base",
+      "architecture": "LlamaForCausalLM",
+      "model_type": "llama",
+      "unique_params": 135291648,
+      "total_params": 135291648,
+      "max_context_len": 2048,
+      "eval_dtype": "float32",
+      "device": "cuda",
+      "tokenizer_efficiency": {
+        "vocab_size": 16384,
+        "turkish_chars_total": 2575,
+        "turkish_bytes_total": 2828,
+        "turkish_tokens_total": 455,
+        "chars_per_token": 5.6593,
+        "bytes_per_token": 6.2154,
+        "tokens_per_1k_chars": 176.7
+      },
+      "mc4_avg_raw": 0.2697,
+      "mc4_avg_norm": 0.2866,
+      "overall_5suite_avg": 0.2333,
+      "elapsed_sec": 124.09,
+      "suites": {
+        "mmlu_tr": {
+          "n": 570,
+          "acc": 0.2439,
+          "acc_norm": 0.2439,
+          "correct": 139,
+          "correct_norm": 139,
+          "sec": 19.18
+        },
+        "arc_tr": {
+          "n": 400,
+          "acc": 0.3,
+          "acc_norm": 0.27,
+          "correct": 120,
+          "correct_norm": 108,
+          "sec": 7.77
+        },
+        "hellaswag_tr": {
+          "n": 400,
+          "acc": 0.2725,
+          "acc_norm": 0.2925,
+          "correct": 109,
+          "correct_norm": 117,
+          "sec": 17.46
+        },
+        "truthfulqa_tr": {
+          "n": 400,
+          "acc": 0.2625,
+          "acc_norm": 0.34,
+          "correct": 105,
+          "correct_norm": 136,
+          "sec": 7.87
+        },
+        "gsm8k_tr": {
+          "n": 150,
+          "acc": 0.02,
+          "correct": 3,
+          "samples": [
+            {
+              "q": "Audrey'in 6. sınıfı geçebilmesi için iki matematik sınavına girmesi gerekiyor. 7. sınıfa geçebilmesi için topl",
+              "gold": "35",
+              "pred": "28",
+              "gen": "9. sınıfa geçmek için 10. sınıfa geçmek için 11. sınıfa geçmek için 12. sınıfa geçmek için 13. sınıfa geçmek için 14. sınıfa geçmek için 15. sınıfa geçmek için 16. sınıfa geçmek iç"
+            },
+            {
+              "q": "Dora'nın babasının yaşı Dora'nın yaşının iki katından sekiz fazladır. Dora'nın annesi Dora'nın babasından dört",
+              "gold": "87",
+              "pred": "24",
+              "gen": "Dora'nın babası 6 yaşındaysa Dora'nın annesi 9 yaşındaysa Dora'nın annesi 10 yaşındaysa Dora'nın annesi 12 yaşındaysa Dora'nın annesi 13 yaşındaysa Dora'nın annesi 14 yaşındaysa Do"
+            },
+            {
+              "q": "Genel olarak 5 yaşındaki bir avokado ağacı 50 adet, 6 yaşındaki bir avokado ağacı başlangıç ​​miktarının 3 kat",
+              "gold": "2350",
+              "pred": "100",
+              "gen": "10 yıl içinde 100 meyve ağacını 100’e katlarsanız, 100’den fazla meyve ağacınız olur. Bu ağaçlardan 100’ü 1000’e katlanırsa, 100’ün 10 katı meyve verir. Ağaçların 100’ünü 1000’e ka"
+            }
+          ],
+          "sec": 33.74
+        }
+      },
+      "generations": [
+        {
+          "id": "tr_baskent",
+          "category": "bilgi",
+          "prompt": "Türkiye'nin başkenti",
+          "greedy": "Ankara'da düzenlenen 2018 Dünya Gençlik Olimpiyatları'nda, 35 ülkeden 4 bin 700 sporcu mücadele etti.\nTürkiye'nin en büyük spor organizasyonlarından biri olan Dünya Gençlik Olimpiyatları'na (World Sports Games) katılan 35 ülke arasında, 2018 yılında 69'u kadın, 10'u erkek olmak üzere toplam 35 ülkeden 4 bin ",
+          "sampled_t07": "Ankara'da yapılan 2017 Avrupa Futbol Şampiyonası'nda (EURO 2016) 35. kez düzenlenen Türkiye-Azerbaycan maçını yönetti.\nTürkiye, bu yıl Azerbaycan'ın ev sahipliğinde gerçekleştirilen EURO 2016 elemelerinde 4 maç yaptı.\nAvrupa Futbol Şampiyonası'na ilk kez katılan Türkiye, 10 Ekim'de oynanan ve 2-1'lik"
+        },
+        {
+          "id": "tr_bogaz",
+          "category": "cografya",
+          "prompt": "İstanbul Boğazı,",
+          "greedy": "Marmara Denizi ve Karadeniz’de bulunan 100’den fazla adadan oluşan bir deniz gücüdür.\nDeniz gücü, 2000 yılı aşkın süredir dünyanın en büyük deniz gücüdür. Deniz gücü, 1960 yılında ABD’nin New York kentinde kurulan ve 1973 yılında Avrupa Birliği’ne katılan Avrupa Birliği’nin deniz gücünün bir parçasıdır.\nDeniz gücü, 1980’lerde Amerika",
+          "sampled_t07": "Marmara Denizi, Ege Denizi ve Karadeniz’de bulunan 26 ülke ile Türkiye arasında denizyolu taşımacılığının geliştirilmesi amacıyla “Yurttaş Havaalanı Projesi” başlatıldı.\nİstanbul-Ankara Yüksek Hızlı Tren Hattı’nın yapımıyla ilgili olarak hazırlanan projeyle birlikte, Türkiye’nin de içinde bulunduğu Avrupa ülkeleri arasındaki 50 milyon yolcuya hizmet vermeyi amaçlayan uluslararası bir havaalanı projesi gerçekleştir"
+        },
+        {
+          "id": "tr_ataturk",
+          "category": "tarih",
+          "prompt": "Cumhuriyetin ilanı 29 Ekim 1923 tarihinde",
+          "greedy": "kabul edilmiştir.\n\nCoğrafya\nKöy, Bitlis il merkezine 50 km, Tatvan ilçe merkezine 4 km uzaklıktadır. Köy, Tatvan'ın kuzeybatısında olup, numaralı Tatvan-Bitlis (Tatvan-Muş) devlet yoluna 1,7 km.'lik bir köy yoluyla bağlıdır.",
+          "sampled_t07": "kabul edilmiştir.\n\nTarihçe\nDin ve devlet işlerinin birbirinden ayrılması ve ortak bir dine sahip olunması için ilk adımlar, 14 Nisan 1927'de Türk Kurtuluş Savaşı sırasında atılmıştır. Bu amaçla, Türkiye Büyük Millet Meclisi tarafından 18 Mart 1925 tarihinde kabul edilen “Millet Mektepleri ile İlgili Esaslar Hakkında Kanun” gereğince, Türkiye"
+        },
+        {
+          "id": "tr_fotosentez",
+          "category": "bilim",
+          "prompt": "Fotosentez, bitkilerin güneş ışığını kullanarak",
+          "greedy": "fotosentez yapmasına denir.\nGüneş ışınlarının fotosenteze etkisi nedir?\nGüneş ışınlarının fotosenteze etkisi, güneş ışınlarının fotosentezde kullanılmasıyla ilgilidir. Güneş ışınlarının fotosenteze etkisi, güneş ışınlarının fotosentezle birleşmesiyle gerçekleşir. Bu nedenle, güneş ışınlarının fotosenteze etkisi, güneş ışınlarının fotosentezle birleşmesinden daha fazladır.\nGüneş ışınlarının fotosenteze etkisi nasıl olur?\nGüneş ışınlarının fotosenteze etkisi",
+          "sampled_t07": "fotosentez yapmasını sağlar.\nTozlaşma ve fotosentetik aktivite (fotosentez); bitkilerde fotosentez için gerekli olan oksijeni, ışığı ve suyu açığa çıkarırlar. Fotonların fotosentez yoluyla besin zincirine karışması sonucu oluşan organik bileşiklerin sentezlenmesini sağlarlar.\nGüneş enerjisinin büyük kısmını fotosentez yapar. Fotosentez, fotosentez sırasında oluşan enerjinin bir kısmını kullanır. Fotosentez, bitkilerde fotosentez yapabilme yeteneğinin gelişmesine"
+        },
+        {
+          "id": "tr_yapayzeka",
+          "category": "teknoloji",
+          "prompt": "Yapay zekâ modelleri eğitilirken en önemli aşamalardan biri",
+          "greedy": "de eğitim sürecinin nasıl işlediğidir. Bu süreçte, öğrencilerin öğrenme sürecindeki performansları ve başarıları değerlendirilir.\nEğitim Sürecinde Başarının Analizi: Eğitim Sürecindeki Performans Ölçmeleri\nEğitim sürecinde başarılı olmanın analitik bir şekilde değerlendirilmesi, başarıyı etkileyen faktörlerin belirlenmesine yardımcı olur. Eğitim sürecindeki performansı ölçmek için kullanılan yöntemlerden biri de ölçme değerlendirmedir. Bu yöntemde, öğrencilere verilen eğitimlerin kalitesi",
+          "sampled_t07": "de “Eğitimde Kalitenin Önemi”dir. Eğitimin kalitesi, eğitim sürecinin kalitesini etkileyen bir diğer unsurdur. EĞİTİMDE KALİTEYİ ÖNE ÇIKARIN\nBilgi Teknolojileri ve İletişim Kurumu (BTK) tarafından yayınlanan tebliğ ile 5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu’nda yer alan"
+        },
+        {
+          "id": "tr_dil",
+          "category": "turkce",
+          "prompt": "Türkçe sondan eklemeli bir dil olduğu için",
+          "greedy": ", bu dildeki kelimelerin anlamlarını bilmek ve bunları kullanmak oldukça kolaydır.\n- 100% Türkçe\n- Dilbilgisi: İngilizce\n- Diller: İngilizce\n- Diller: Almanca\n- Diller: Fransızca\n- Diller: İtalyanca\n- Diller: İspanyolca\n- Diller: İngilizce\n- Diller: İtalyanca\n- Diller: İspanyolca\n- Diller: İtalyanca\n- Diller: İspanyolca\n- Diller:",
+          "sampled_t07": "bu yazımda size bu alfabeyi anlatmaya çalışacağım.\nBenimle iletişime geçmek ve sorularınızı yanıtlamak için aşağıdaki yorum kısmından benimle iletişime geçebilirsiniz."
+        },
+        {
+          "id": "tr_ekonomi",
+          "category": "ekonomi",
+          "prompt": "Enflasyon oranı yükseldiğinde merkez bankaları genellikle",
+          "greedy": "faiz oranlarını yükseltmek için para basmaktadır. Bu nedenle de enflasyon oranlarının yükselmesi, merkez bankalarının da faiz oranlarını düşürmesine neden olmaktadır.\nMerkez bankaları, enflasyonu kontrol altına almak ve enflasyonun yüksek olduğu dönemlerde faiz oranlarını düşürmek için çeşitli politikalar uygulamaktadır. Bu politikalar arasında en önemlilerinden biri de enflasyonu kontrol altında tutmaktır. Merkez bankaları, enflasyonu kontrol altına almak için çeşitli politikalar uygulamaktadır. Bu politikalar",
+          "sampled_t07": "enflasyonu düşürmek için faiz oranlarını yükselttiler.\nGünlük enflasyonun 1960’lara kadar dayandığını, fakat daha sonra tekrar arttığını belirten uzmanlar, bunun da enflasyonu düşürdüğünü söylüyor. Fakat daha sonraları merkez bankalarının politikalarında önemli bir rol oynayarak enflasyonu düşürmeye devam ettiklerini de belirtiyorlar.\nEnflasyonun yükselişinin nedeni ise enflasyonun yüksek olmasının yanında aynı zamanda da faizlerin yükselmesine"
+        },
+        {
+          "id": "tr_edebiyat",
+          "category": "kultur",
+          "prompt": "Türk edebiyatının en önemli eserlerinden biri olan",
+          "greedy": "“Kur’an-ı Kerim’in Türkçe Okunuşu” adlı eserin yazarı, aynı zamanda bir şairdir.\nAyrıca, 1980 yılında İstanbul Üniversitesi Edebiyat Fakültesi Türk Dili ve Edebiyatı Bölümü’nden mezun olmuştur.\nEserleri:\n- Kur’an-ı Kerim’in Türkçe Okunuşu (1980)\n- Kur’an-ı Kerim’in Türkçe Oku",
+          "sampled_t07": "“Günlerce Öfkesi” adlı eserini 1960’lı yıllarda kaleme almıştır.\nSonuç olarak, 1970’li yılların sonlarında kaleme aldığı ve daha sonraları da edebiyat dünyasında geniş yankı uyandıran “Ölümsüz Aşklar” isimli eseri ile 1980’li yıllara damgasını vurmuştur.\nBasın Tarihi"
+        },
+        {
+          "id": "tr_saglik",
+          "category": "saglik",
+          "prompt": "Düzenli uyku ve dengeli beslenme insan sağlığı açısından",
+          "greedy": "çok önemlidir.\nYetersiz ve dengesiz beslenen kişilerde, kalp damar hastalıkları, kanser gibi hastalıklar daha sık görülmektedir. Bu nedenle düzenli ve yeterli uyku, sağlıklı bir yaşam için gereklidir.\nUykusuzluk, stres, yorgunluk, sinirlilik, depresyon, anksiyete, depresyon gibi birçok sağlık sorununa neden olmaktadır. Uykusuzluk, stres, yorgunluk, sinirlilik, depresyon, anksiyete gibi birçok sağlık sorununun ortaya çıkmasına neden olmaktadır.\nUykusuzluk, uyku",
+          "sampled_t07": "son derece önemli bir konudur. Yeterli ve dengeli beslenerek, sağlıklı bir yaşam tarzını benimseyerek, yeterli ve dengeli bir şekilde spor yaparak, düzenli egzersizle düzenli uyku düzeni sağlanabilir. Ancak aşırıya kaçmamak, aşırı stresten uzak durmak ve dengeli beslenmek gibi faktörler uyku düzenini etkileyebilir.\nSonuç olarak, doğru uyku alışkanlıkları ve düzenli egzersiz ile düzenli uyku düzeni sağlamak mümkündür. Bu nedenle, her bireyin kendine özgü ihtiyaçları vardır ve bu ihtiyaçlara"
+        },
+        {
+          "id": "tr_mantik",
+          "category": "akil_yurutme",
+          "prompt": "Soru: Bir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nÇözüm:",
+          "greedy": "Bir sepette 12 elma varsa, sepetin toplam kaç elma olduğunu bulmak için sepeti kontrol edin.\nElmaların bir listesini yapın:\n- 12 elmanın her biri 300 gramdır.\n- 12 elmanın her biri 400 gramdır.\n- 12 elmanın her biri 600 gramdır.\n- 12 elmanın her biri 700 gramdır.\n",
+          "sampled_t07": "11 elmada 6 elma var. 7 elmada ise 3 elma var."
+        },
+        {
+          "id": "en_stem",
+          "category": "en_stem",
+          "prompt": "In physics, the law of conservation of energy states that",
+          "greedy": "are used in the first year. The results of the research is to determine the structure of the law of conservation and the law of conservation.\nThe law of conservation and the law of conservation, the law of conservation and the law of conservation, the law",
+          "sampled_t07": "are provided to increase in the number of three lines. In our technologies, the information and social intellectual property is a small structured medical process, as the determinants which have been found out. The main resul"
+        },
+        {
+          "id": "code_python",
+          "category": "python",
+          "prompt": "def is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n",
+          "greedy": "Sonraki adımda ise,\nBool:\n\"\"\"Return True if n is a prime number.\"\"\"\"\nBu durumda,\nBool:\n\"\"\"Return True if n is a prime number.\"\"\"\"\nBu durumda,\nBool:\n\"\"\"Return True if ",
+          "sampled_t07": "Eğer bir dosyayı açmaya karar verirseniz, dosyanız için doğru adrestesiniz demektir.\nBu nedenle, herhangi bir dosyanın açılmasını engellemek için, dosyanızda hangi anahtar kelimelerin kullanılacağını belirlemek önemlidir. Örneğin, \"-1345338\" anahtar kelimesinin “-1320979” olduğu varsayılırsa, bu durumda dosyanızın hangi anahtar kelimelerle açılacağına dair net bir"
+        }
+      ]
+    },
+    {
+      "model": "eozer1/turkish-llm-125m",
+      "architecture": "GPT2LMHeadModel",
+      "model_type": "gpt2",
+      "unique_params": 124475904,
+      "total_params": 124475904,
+      "max_context_len": 1024,
+      "eval_dtype": "float32",
+      "device": "cuda",
+      "tokenizer_efficiency": {
+        "vocab_size": 50304,
+        "turkish_chars_total": 2575,
+        "turkish_bytes_total": 2828,
+        "turkish_tokens_total": 425,
+        "chars_per_token": 6.0588,
+        "bytes_per_token": 6.6541,
+        "tokens_per_1k_chars": 165.05
+      },
+      "mc4_avg_raw": 0.2729,
+      "mc4_avg_norm": 0.2858,
+      "overall_5suite_avg": 0.2326,
+      "elapsed_sec": 82.6,
+      "suites": {
+        "mmlu_tr": {
+          "n": 570,
+          "acc": 0.2439,
+          "acc_norm": 0.2632,
+          "correct": 139,
+          "correct_norm": 150,
+          "sec": 12.89
+        },
+        "arc_tr": {
+          "n": 400,
+          "acc": 0.32,
+          "acc_norm": 0.3,
+          "correct": 128,
+          "correct_norm": 120,
+          "sec": 5.38
+        },
+        "hellaswag_tr": {
+          "n": 400,
+          "acc": 0.255,
+          "acc_norm": 0.265,
+          "correct": 102,
+          "correct_norm": 106,
+          "sec": 12.74
+        },
+        "truthfulqa_tr": {
+          "n": 400,
+          "acc": 0.2725,
+          "acc_norm": 0.315,
+          "correct": 109,
+          "correct_norm": 126,
+          "sec": 5.85
+        },
+        "gsm8k_tr": {
+          "n": 150,
+          "acc": 0.02,
+          "correct": 3,
+          "samples": [
+            {
+              "q": "Audrey'in 6. sınıfı geçebilmesi için iki matematik sınavına girmesi gerekiyor. 7. sınıfa geçebilmesi için topl",
+              "gold": "35",
+              "pred": "8",
+              "gen": " 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf için 8. sınıf iç"
+            },
+            {
+              "q": "Dora'nın babasının yaşı Dora'nın yaşının iki katından sekiz fazladır. Dora'nın annesi Dora'nın babasından dört",
+              "gold": "87",
+              "pred": "",
+              "gen": " Dora'nın babası, Dora'nın babası ve annesinin toplam yaşını hesaplayın.\n###########################################################################################################"
+            },
+            {
+              "q": "Genel olarak 5 yaşındaki bir avokado ağacı 50 adet, 6 yaşındaki bir avokado ağacı başlangıç ​​miktarının 3 kat",
+              "gold": "2350",
+              "pred": "20",
+              "gen": " 10 + 5 = 20 TL öder.\n#######################################################################################################################################################"
+            }
+          ],
+          "sec": 21.03
+        }
+      },
+      "generations": [
+        {
+          "id": "tr_baskent",
+          "category": "bilgi",
+          "prompt": "Türkiye'nin başkenti",
+          "greedy": " Ankara'da, Türkiye'nin en büyük ve en önemli turizm fuarına ev sahipliği yapan Ankara Uluslararası Turizm Fuarı, bu yıl da yoğun ilgi gördü.\nAnkara Uluslararası Turizm Fuarı'nın açılış törenine katılan Başbakan Yardımcısı Bülent Arınç, \"Bu yıl da yoğun bir ziyaretçi trafiği var. Bu yıl da yoğun bir ziyaretçi trafiği var. İnşallah bu ziyaretçi trafiğini de daha da artıracağız\" dedi.\nBaşbakan Yardımcısı Bülent Arınç, Ankara Uluslararası Turizm Fuarı'nda yaptığı konuşmada, Türkiye'nin en",
+          "sampled_t07": " Ankara'da, \"Birliğimiz ve beraberliğimiz daim olsun\" mesajı veren Cumhurbaşkanı Erdoğan, \"Demokrasi ve barış adına bu tür adımlar atıyoruz. Bu millet birliğimizi, beraberliğimizi muhafaza ederek, birlik ve beraberliğimizi bozmaya çalışanlara fırsat vermeyeceğiz. Türkiye olarak bu coğrafyada, bu coğrafyada, bu milletle, bu kardeşimle birlikte olmayı sürdüreceğiz. Biz bunu başardık, devam ettiriyoruz\" dedi.\nCumhurbaşkanı Erdoğan, \"Ülkemizi bölmeye çalışan terör örgütleri,"
+        },
+        {
+          "id": "tr_bogaz",
+          "category": "cografya",
+          "prompt": "İstanbul Boğazı,",
+          "greedy": " İstanbul Boğazı ve Haliç’in birleştiği noktada yer alan Haliç Köprüsü, İstanbul Boğazı’nın en önemli ulaşım akslarından biri.\nİstanbul Boğazı’nda bulunan Haliç Köprüsü, İstanbul Boğazı’na paralel olarak inşa ediliyor.\nİstanbul Boğazı’nın en önemli ulaşım akslarından biri olan Haliç Köprüsü, İstanbul Boğazı’nın en önemli ulaşım akslarından biri.\nİstanbul Boğazı’nın en önemli ulaşım akslarından biri olan Haliç Köprüsü, İstanbul Boğazı’na paralel olarak inşa ediliyor.\nİstanbul Boğazı’",
+          "sampled_t07": " Marmara Denizi ve İstanbul Boğazı’ndan sonra ikinci en büyük boğazımızdır. Marmara Denizi’ne kıyısı olan ülkeler arasında Türkiye’nin yeri her zaman ayrı olmuştur.\nMarmara Denizi’nde ise Türkiye’nin en uzun denizine sahip olması nedeniyle, dünyanın en hızlı büyüyen ikinci ülkesi olması sebebiyle, son yıllarda yaşanan ekonomik kriz, dünya ekonomisindeki olumlu gelişmeler ve bu gelişmelerin etkisi ile birlikte, “Türkiye’de Yatırım Stratejisi” ve “Yatırım Stratejisi” adı altında iki ayrı strateji belirlenmiştir"
+        },
+        {
+          "id": "tr_ataturk",
+          "category": "tarih",
+          "prompt": "Cumhuriyetin ilanı 29 Ekim 1923 tarihinde",
+          "greedy": " ilan edilmiştir.\nAtatürk’ün, “Milletimizin istiklâlini ve istikbalini temin etmek için, Türk Milleti ile birlikte, bütün milletler gibi, bağımsız ve özgür bir ülke olarak yaşamak ve bu uğurda canlarını feda etmekten çekinmeyen Türk Milletine karşı vazifesini en iyi şekilde yerine getirmek” diye ifade ettiği bu ilkelerin, Türk Milleti’nin bağımsızlık ve özgürlük mücadelesi için verdiği en büyük hizmet olduğunu ifade eden Başkan Akay, “Bu düşüncelerle, Cumhuriyetimizin kurucusu Gazi Mustafa",
+          "sampled_t07": " Ankara'da başladı. İlk meclisimiz 1924 yılında açıldı. Cumhuriyetimizin ilanından sonra ilk meclisimiz 1924 yılında açıldı.\nCumhuriyetimizin ilanının 30. Yıldönümü münasebetiyle, Türkiye Büyük Millet Meclisi tarafından ilan edilen 29 Ekim Cumhuriyet Bayramı dolayısıyla, başta Gazi Mustafa Kemal Atatürk olmak üzere, ebediyete intikal etmiş tüm şehitlerimizi, gazilerimizi ve tüm vatandaşlarımızı saygı, şükran ve rahmetle anıyorum.\n30.12.1926 tarihinde, Atatürk'ün Ankara'dan gönder"
+        },
+        {
+          "id": "tr_fotosentez",
+          "category": "bilim",
+          "prompt": "Fotosentez, bitkilerin güneş ışığını kullanarak",
+          "greedy": " fotosentez yapmasını sağlayan bir sistemdir.\nBu sistem, fotosentezin en önemli parçalarından biridir. Fotosentez, fotosentezin en önemli parçalarından biridir. Fotosentez, fotosentezin en önemli parçalarından biridir. Fotosentezin en önemli parçalarından biri de fotosentezdir.\nBesinlerin fotosentezle birleşmesi, fotosentezin en önemli parçasıdır. Besinlerin fotosentezle birleşmesi, fotosentezin en önemli parçasıdır. Besinlerin fotosentezle birleşmesi, fotosentezin en önemli parçasıdır.\nBesinlerin fotosentezle birleşmesi,",
+          "sampled_t07": " fotosentez yaparak fotosentez yapmasını sağlayan bir yöntemdir.\nSolaryum güneş ışığı ve fotosentez için gerekli olan enerjiyi sağlar. Güneş enerjisini fotosentez yoluyla üretmek için ışık enerjisi gereklidir. Solaryum güneş ışığı ve fotosentez için gerekli olan enerjiyi sağlamak için kullanılan enerjidir.\nGüneş enerjisinin üretilebilmesi için gerekli olan enerji; güneş enerjisidir. Güneş enerjisinin üretilmesi için gerekli olan enerjinin güneş paneline bağlı olarak Güneş’in etrafında dönmesi gerekir. Güneş enerjisi Güneş’ten gelen ışık enerjisine bağlıdır. Bu nedenle güneşten gelen"
+        },
+        {
+          "id": "tr_yapayzeka",
+          "category": "teknoloji",
+          "prompt": "Yapay zekâ modelleri eğitilirken en önemli aşamalardan biri",
+          "greedy": " de, bu tür eğitimlerin nasıl yapılacağıdır.\nBu eğitimde, öğrencilerin öğrenme süreçlerini ve öğrenme sürecini daha iyi anlamaları için, öğrenme sürecinde kullanılan yöntemler ve teknikler öğretilmektedir. Bu sayede öğrenciler, öğrendiklerini daha kolay bir şekilde öğrenebilmektedirler.\nÖğrencilerin öğrenme sürecine ilişkin olarak, öncelikle kendi öğrenme stilleri hakkında bilgi sahibi olmaları gerekmektedir. Bu bilgiler, öğrencilerin öğrenme süreci boyunca öğrendikleri bilgileri nasıl kullanacakları konusunda yardımcı olmaktadır.\nÖğrenme sürecinde, öğrencilerin öğrenme süreçlerini daha",
+          "sampled_t07": " de çok hızlı hareket etmeleridir. Bu konuda en önemli adımlardan birisi de hız ve kontrolün nasıl sağlanacağıdır.\nHız ve Kontrol Nedir?\n1- Hız: İnsanoğlunun çok hızlı bir şekilde yol almak zorunda kaldığı bir kavramdır. Hız, hareket halindeki her şeyin hızıdır.\n2- Hareket: Bir insan için hızlı olmak demek, hızlı gitmek demektir. Hızlı gitmek, yavaş gitmenin bir yoludur.\n3- Hareket: Bir insanın hızını, hızını ve hızını belirleyen bir"
+        },
+        {
+          "id": "tr_dil",
+          "category": "turkce",
+          "prompt": "Türkçe sondan eklemeli bir dil olduğu için",
+          "greedy": ", bu dildeki sözcüklerin Türkçe’de karşılığı yoktur.\nBu nedenle, Türkçe’nin Türkçe’ye göre daha iyi anlaşılabilmesi için, Türkçe’nin Türkçe’den farklı olarak, Türkçe’nin de Türkçe’den farklı olması gerekir.\nTürkçeyi Türkçe’den ayıran en önemli özellik, Türkçe’nin Türkçe’den farklı olmasıdır.\nTürkçenin Türkçe’den farklı olmasının nedeni, Türkçe’nin Türkçe’den farklı olmasıdır.\nTürkçenin Türkçe’den farklı olmasının",
+          "sampled_t07": " çok daha farklı dillerle karşılaşıyoruz.\nSoul de la cette de la consequatus gibi bir dil var ama Türkçe ile alakası yok. Susanna’nın kendi dili olan Audemos da aynı şekilde. Ama bu yüzden İngilizce’yi çok daha iyi anlıyorlar ve öğreniyorlar. Bu dili öğrenmek isteyenler için de iyi bir başlangıç.\nSusanna’nın dilini öğrenmek isteyen her Türk’ün mutlaka okuması gereken bir dili vardır. O da"
+        },
+        {
+          "id": "tr_ekonomi",
+          "category": "ekonomi",
+          "prompt": "Enflasyon oranı yükseldiğinde merkez bankaları genellikle",
+          "greedy": " faiz oranlarını düşürmeye çalışır. Bu da enflasyonun yükselmesine neden olur.\nMerkez Bankası’nın faizleri düşürmesi, enflasyonu düşürmenin en iyi yolu olarak görülür. Merkez Bankası’nın faizleri düşürmesinin nedeni, enflasyonu düşürmek için faizlerin düşürülmesidir.\nFaiz oranları düştüğünde, Merkez Bankası’nın faizleri düşürmesi, enflasyonu düşürmenin en iyi yolu olarak görülür. Merkez Bankası’nın faizleri düşürmesinin nedeni, enflasyonu düşürmek için faizlerin düşür",
+          "sampled_t07": " fiyat istikrarını sağlamak için para basarlar ve daha sonra bu parayı ellerinde tutmazlar. Enflasyonun artması durumunda ise faiz oranları düşer ve enflasyona bağlı olarak da değer kaybı yaşanır.\nBu sebeple enflasyon oranının yükselmesi durumunda da merkez bankalarının uyguladığı politikalardan etkilenmemek için faiz oranları ve para politikası kararlarını değiştirmeleri gerekmektedir.\nFaiz oranlarının düşük kalması durumunda ise Merkez Bankası politikalarından etkilenmez ve bu nedenle de faiz oranları düşürülür.\nMerkez Bankası Para Politikası ve Para Politikası Stratejisi"
+        },
+        {
+          "id": "tr_edebiyat",
+          "category": "kultur",
+          "prompt": "Türk edebiyatının en önemli eserlerinden biri olan",
+          "greedy": " “Bir Zamanlar Anadolu” romanının yazarı, yazar ve şair.\n“Bir Zamanlar Anadolu” romanında, Anadolu’nun çeşitli yerlerinde yaşayan insanların hikâyeleri anlatılır.\n“Bir Zamanlar Anadolu” romanında, Anadolu’nun değişik yerlerinde yaşayan insanların hikâyeleri anlatılır.\n“Bir Zamanlar Anadolu” romanında, Anadolu’nun farklı bölgelerinde yaşayan insanların hikâyeleri anlatılır.\n“Bir Zamanlar Anadolu” romanında, Anadolu’nun farklı bölgelerinde yaşayan insanların hikâyeleri",
+          "sampled_t07": " “El-Mâide”, “Kefen”, “Vatana” ve “Lütfü’l-Fusûs” adlı iki bölümden oluşan bir şiir kitabıdır.\nKitabın konusu:\n“Bir gün, (bir gün) beni çağıracak ve (bu sabah) “Bu, (sonradan) geldiğin için.” diyecek. Ben de ona (el-Mâide) gideceğim, böylece bu ilk şiirimi yazmamın imkânını bulacağım"
+        },
+        {
+          "id": "tr_saglik",
+          "category": "saglik",
+          "prompt": "Düzenli uyku ve dengeli beslenme insan sağlığı açısından",
+          "greedy": " çok önemlidir.\n- Sağlıklı bir yaşam için düzenli olarak spor yapmak, sağlıklı beslenmek ve düzenli egzersiz yapmak gerekir.\n- Düzenli olarak spor yapmak, sağlıklı beslenmek ve düzenli olarak spor yapmak gerekir.\n- Düzenli olarak spor yapmak, sağlıklı beslenmek ve düzenli olarak spor yapmak gerekir.\n- Düzenli olarak spor yapmak, sağlıklı beslenmek ve düzenli olarak spor yapmak gerekir.\n- Düzenli olarak spor yapmak, sağlıklı beslenmek ve düzenli olarak spor yapmak gerekir.\n- Düzenli olarak spor yapmak, sağlıklı beslenmek ve",
+          "sampled_t07": " çok önemlidir.\nÖzellikle yüksek kafeinli ve kafeinli içeceklerin tüketimi; vücuttaki yağ yakımını artırarak vücudun daha fazla yağ yakmasına neden olur.\nYapılan araştırmalar, fazla miktarda kafeinin vücutta enerji olarak depolandığını göstermektedir. Ancak aşırı kafeinli ve kafeinli içecekler; karaciğer ve böbreklerde hasara yol açar ve bu da kalp krizlerine, damar sertliğine ve kanserlere neden olabilir.\nYüksek kafeinli ve kafeinli içeceklerin tüketiminde; kalp hastalığı, felç, böbrek yetmezliği,"
+        },
+        {
+          "id": "tr_mantik",
+          "category": "akil_yurutme",
+          "prompt": "Soru: Bir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nÇözüm:",
+          "greedy": " Sepetteki elma sayısı kadar elma olması gerekir. Eğer sepete elma ekerseniz, sepetin içindeki elma sayısı kadar elma eklemeniz gerekir.\nÇekirdek: Sepeti oluşturan elmaların hepsi eşit büyüklükte olmalı. Eğer sepete elma ekerseniz, sepetin içindeki elma sayısı kadar elma eklemeniz gerekir.\nÇekirdek: Sepeti oluşturan elmaların hepsi eşit büyüklükte olmalı. Eğer sepete elma ekerseniz, sepetin içindeki elma sayısı kadar elma eklemeniz gerekir.\nÇ",
+          "sampled_t07": " Bir sepette 12 elma olur. 6 elma daha eklenirse sepete ne denir?\nÇözüm: Sepette 12 elma var. 5 elma daha eklenirse sepete ne denir?\nBu sorunun cevabı evettir, ama cevap hayır ise o zaman sepeti nasıl yaparız. O zaman sepetteki elma sayısı kaç olur?\nCevap: Sepetteki elma sayısı 6’dır. 5 elma daha eklenirse sepete ne denir?\n1- Sepetin rengi değişir, mor olur. 2"
+        },
+        {
+          "id": "en_stem",
+          "category": "en_stem",
+          "prompt": "In physics, the law of conservation of energy states that",
+          "greedy": " the factors in the case of the consequences of the consequences of the consequences of the consequences of the consequences of the consequences of the consequences of the consequences of the consequences of the consequences of the consequences of the consequences of the conse",
+          "sampled_t07": " growing competitive effects are increased. The growing competitive effects considered in the distinguished products and productivity of the environment which is required to continue. The distinguished products are also contained with the law of conservation of energy states that growing competitive effects"
+        },
+        {
+          "id": "code_python",
+          "category": "python",
+          "prompt": "def is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n",
+          "greedy": "Bu, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde de belirtildiği gibi, bir önceki bölümde",
+          "sampled_t07": "I was found to rate the \"Soul\" or \"True\"\nThe fact that it was explained to meet and I was no longer than one of the common steps to be easier. These are not true or anything, it was constructed that the storage is written, but so they were no longer than the common"
+        }
+      ]
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-135M",
+      "architecture": "LlamaForCausalLM",
+      "model_type": "llama",
+      "unique_params": 134515008,
+      "total_params": 134515008,
+      "max_context_len": 8192,
+      "eval_dtype": "float32",
+      "device": "cuda",
+      "tokenizer_efficiency": {
+        "vocab_size": 49152,
+        "turkish_chars_total": 2575,
+        "turkish_bytes_total": 2828,
+        "turkish_tokens_total": 1288,
+        "chars_per_token": 1.9992,
+        "bytes_per_token": 2.1957,
+        "tokens_per_1k_chars": 500.19
+      },
+      "mc4_avg_raw": 0.2379,
+      "mc4_avg_norm": 0.2539,
+      "overall_5suite_avg": 0.2071,
+      "elapsed_sec": 232.16,
+      "suites": {
+        "mmlu_tr": {
+          "n": 570,
+          "acc": 0.2368,
+          "acc_norm": 0.2456,
+          "correct": 135,
+          "correct_norm": 140,
+          "sec": 34.21
+        },
+        "arc_tr": {
+          "n": 400,
+          "acc": 0.2525,
+          "acc_norm": 0.25,
+          "correct": 101,
+          "correct_norm": 100,
+          "sec": 13.89
+        },
+        "hellaswag_tr": {
+          "n": 400,
+          "acc": 0.2425,
+          "acc_norm": 0.2375,
+          "correct": 97,
+          "correct_norm": 95,
+          "sec": 33.53
+        },
+        "truthfulqa_tr": {
+          "n": 400,
+          "acc": 0.22,
+          "acc_norm": 0.2825,
+          "correct": 88,
+          "correct_norm": 113,
+          "sec": 14.42
+        },
+        "gsm8k_tr": {
+          "n": 150,
+          "acc": 0.02,
+          "correct": 3,
+          "samples": [
+            {
+              "q": "Audrey'in 6. sınıfı geçebilmesi için iki matematik sınavına girmesi gerekiyor. 7. sınıfa geçebilmesi için topl",
+              "gold": "35",
+              "pred": "17",
+              "gen": " 7. sınıfı geçebilmesi için iki matematik sınavına girmesi gerekiyor. 7. sınıfa geçebilmesi için toplam soruların %70'ini doğru yanıtlaması gerekmektedir. İkinci testte 40 soru bul"
+            },
+            {
+              "q": "Dora'nın babasının yaşı Dora'nın yaşının iki katından sekiz fazladır. Dora'nın annesi Dora'nın babasından dört",
+              "gold": "87",
+              "pred": "20",
+              "gen": " 15 + 15 = 20.\n#### 20\n"
+            },
+            {
+              "q": "Genel olarak 5 yaşındaki bir avokado ağacı 50 adet, 6 yaşındaki bir avokado ağacı başlangıç ​​miktarının 3 kat",
+              "gold": "2350",
+              "pred": "30",
+              "gen": " 10 + 20 = 30 adet.\n#### 30\n"
+            }
+          ],
+          "sec": 58.88
+        }
+      },
+      "generations": [
+        {
+          "id": "tr_baskent",
+          "category": "bilgi",
+          "prompt": "Türkiye'nin başkenti",
+          "greedy": ", 1985.\n- [Konuşmaya'nin başkentı', 1976].\n- [Birlikleri', 1940].\n- [Dünyası', 1932], 1940.\n- [İlgili', 1940]\n- [Ürünler', 1940",
+          "sampled_t07": " yönetimleri, bulunan veya daha sonucu.\n[Ivanov] \"The Russian Orthodox Church and the Roman Catholic Church,\" in\n\"A New World Order: The Rise of Islam and the Rise of the West.\"\nLondon: Routledge, 1984.\nBurgosz, Tadeusz. \"The Eastern Orthodox Church's History of the\nRoman Catholic Church, 15th-2"
+        },
+        {
+          "id": "tr_bogaz",
+          "category": "cografya",
+          "prompt": "İstanbul Boğazı,",
+          "greedy": " 1987.\n- [The Turkish Language in the Modern World: A Comparative Study of Modern Turkish and Modern Arabic](http://www.jstor.org/stable/2045364)\n- [Türkçe yaparının konuşma ve çok bir şekilde kullanılır](https://en.wikipedia.org/wiki/Turkish",
+          "sampled_t07": " 1920). It is a very large and extensive library, which contains more than half of all the books in Turkey. The library also has an archive for Turkish history (Türkilerinden Düşünce, 1864-1935), literature (Yeni Tarihi, 17th century), art (Hazaratlı ve Dündarlik, 18th century), architecture ("
+        },
+        {
+          "id": "tr_ataturk",
+          "category": "tarih",
+          "prompt": "Cumhuriyetin ilanı 29 Ekim 1923 tarihinde",
+          "greedy": " yapılacak.\n\nThe first time I saw the film was in 1960, when I was a student at the University of Chicago. The film is about the life and times of the famous American poet, Walt Whitman. It tells the story of his childhood, his early years as a young man, his marriage to a beautiful woman, his career as a writer, and finally his death.\n\nWalt Whitman’s father was a",
+          "sampled_t07": " yazılmaktadır.\nSistemin, Dönenleri, Hizmetleri (Koçu) içerisinden değildir.\nTürkçekmek özelliyla bir e-mail hemanız: <EMAIL>\n\n"
+        },
+        {
+          "id": "tr_fotosentez",
+          "category": "bilim",
+          "prompt": "Fotosentez, bitkilerin güneş ışığını kullanarak",
+          "greedy": " yerleri ve önceki bir şekilde daha fazla açılır.\n\nKonuşması: 1052379864",
+          "sampled_t07": " yazılmaktadır.\nSistemi, bu bizimler, sistema içinde sifir.\nKendisine sahiplar ve çalışma, sayfaydır, özellikle oluşturulduğu bir islami sistemini hata yapmak için demektedidir.\nÜ"
+        },
+        {
+          "id": "tr_yapayzeka",
+          "category": "teknoloji",
+          "prompt": "Yapay zekâ modelleri eğitilirken en önemli aşamalardan biri",
+          "greedy": " yazılım.\n- [Türkçe kullanıcınızı yerleriniz](/en/english/2019/03/tursa_yorumlar/)\n",
+          "sampled_t07": " yazılmaktadır.\nSistemin, bu kültürler ve tahki olarak değerlerden sonrasınızı çok ücretsiz göre sayfaya kendilerinden biri hakkında dönüştürür. Tarihine sadece daha iyi ediyoruz. Tarihi 1350 y"
+        },
+        {
+          "id": "tr_dil",
+          "category": "turkce",
+          "prompt": "Türkçe sondan eklemeli bir dil olduğu için",
+          "greedy": " yazılım.\n\nKonusunların özellikleri ve kullanıcının gösterilen bir şekilde, ile değerleri düşünüyoruz.\n\nİngilizce:\n- [Durumu yapılmaktadır](https://www.duramagazine.",
+          "sampled_t07": " yazılmaktadır.\nSistemi, bu bulunmamış olacaktır:\n1. Türkçe sonda çevirilmiş göre tarih komut ve önce şekilde dönüştürlerini görmezde, aynı sizine ile yapacağında ederim, k"
+        },
+        {
+          "id": "tr_ekonomi",
+          "category": "ekonomi",
+          "prompt": "Enflasyon oranı yükseldiğinde merkez bankaları genellikle",
+          "greedy": " öncekizleri.\n- 10.2.3. Kullanıcının komutlarının göre bir daha iyi sisteminin değerlerini yapmaktadır.\n- 10.2.4. Kullanıcının komutlarının göre bir daha iyi",
+          "sampled_t07": " yöntemsi ile katkayısı, dönenlerin görüntülenmesini sorgu.\n1. Bekirler önce çeviren önemli bir komunizm olarak değerler (şehreme) oluyor.\n2. Içerisinde bir isteyen içerisinde takip"
+        },
+        {
+          "id": "tr_edebiyat",
+          "category": "kultur",
+          "prompt": "Türk edebiyatının en önemli eserlerinden biri olan",
+          "greedy": " yapılacaktır.\n- [Konuşuyoruz ile kullanıcılarının eğitim ve göre kurumlarının çok tarihi](https://www.youtube.com/watch?v=1qY2ZsX_08E)\n",
+          "sampled_t07": " yazılmasıdır.\nSistemin, bu bulunmaktadır.\n\nKoçuşuk ile dönte çevirilmesi güncellemeyle komut ve ücretsiz kullanıcısız oluyoruz.\n\n"
+        },
+        {
+          "id": "tr_saglik",
+          "category": "saglik",
+          "prompt": "Düzenli uyku ve dengeli beslenme insan sağlığı açısından",
+          "greedy": " yapılan çalıştır.\n\n[1] 2009, p. 357.\n\n[2] 2008, p. 46.\n\n[3] 2008, p. 46-47.\n\n[4] 2008, p. 47.\n\n[5] 2008,",
+          "sampled_t07": " yönetimlerini sürüşünce.\nAksetların bazı görünün değil etekindi, konumunu tüm bu örnekledine bir komut ve çalışma şifre olarak üzerin için ilk başlayan zaman sayısındaki ekrana makması"
+        },
+        {
+          "id": "tr_mantik",
+          "category": "akil_yurutme",
+          "prompt": "Soru: Bir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nÇözüm:",
+          "greedy": " Bir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nBir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nKapınız: Bir sepette 12 elma var. 5 elma d",
+          "sampled_t07": "  Birinci 47.09863, Dönmeyecec ve Yeni Birenlerin Seketelerinde 1011 önce çok ne yapıyorsunuz.\nCeburan, 15/03/2014 (Turkish)\nDünya dilere işlemi, 15/03/201"
+        },
+        {
+          "id": "en_stem",
+          "category": "en_stem",
+          "prompt": "In physics, the law of conservation of energy states that",
+          "greedy": " energy cannot be created or destroyed. In other words, if you have a system and an input energy, then it will eventually return to its original state (or at least not change).\n\nThe law of conservation of momentum is also known as the law of conservation of energy because it says that energy can neither be created nor destroyed but only transformed from one form into another. This means that when you apply force on something, it does so in the same direction as the applied force",
+          "sampled_t07": " if a particle is in motion, it has an equal and opposite reaction. The laws of thermodynamics state that entropy (the amount of disorder) remains constant as long as there are no external forces acting on a system.\n\nA large number of physicists have attempted to derive this concept from a simple mathematical model by treating the universe as one big system with many interacting parts. For example, a small part of the world can be treated as being made up of three particles; these three"
+        },
+        {
+          "id": "code_python",
+          "category": "python",
+          "prompt": "def is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n",
+          "greedy": "\tif n < 2 or n == 1:\n\t\treturn False\n\n\tfor i in range(3, int(math.sqrt(n)) + 1):\n\t\tif n % i == 0:\n\t\t\treturn False\n\n\treturn True\n\n\n# def is_even(x: int) -> bool:\n#     \"\"\"Return True if x is an even number\"\"\"\n#     return (x%2==0 and x!=",
+          "sampled_t07": "\tif n < 2 or n > 10 ** (35 - 6):\n\t\treturn False\n\n    for i in range(4, len(num), 1):\n        if num % i == 0 and not isPrime(i + 1):\n            return False\n    \n    return True\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "status": "ok",
+  "harness_version": "fair_tr_5suite_v2_fp32_strict",
+  "seed": 42,
+  "eval_dtype": "float32",
+  "normalization": "utf8_bytes",
+  "device": "cuda",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.9.0",
+    "pyarrow": "27.0.0"
+  },
+  "suite_counts": {
+    "mmlu_tr": 570,
+    "arc_tr": 400,
+    "hellaswag_tr": 400,
+    "truthfulqa_tr": 400,
+    "gsm8k_tr": 150
+  },
+  "integrity": {
+    "passed": true,
+    "expected_counts": {
+      "mmlu_tr": 570,
+      "arc_tr": 400,
+      "hellaswag_tr": 400,
+      "truthfulqa_tr": 400,
+      "gsm8k_tr": 150
+    },
+    "models_expected": 1,
+    "models_succeeded": 1,
+    "models_failed": 0,
+    "errors": []
+  },
+  "total_elapsed_sec": 183.13,
+  "results": [
+    {
+      "model": "cekylabs/touman-mini-151m-base@3.00B",
+      "architecture": "Qwen3ForCausalLM",
+      "model_type": "qwen3",
+      "unique_params": 151024384,
+      "total_params": 151024384,
+      "max_context_len": 2048,
+      "eval_dtype": "float32",
+      "device": "cuda",
+      "tokenizer_efficiency": {
+        "vocab_size": 65536,
+        "turkish_chars_total": 2575,
+        "turkish_bytes_total": 2828,
+        "turkish_tokens_total": 421,
+        "chars_per_token": 6.1164,
+        "bytes_per_token": 6.7173,
+        "tokens_per_1k_chars": 163.5
+      },
+      "mc4_avg_raw": 0.2964,
+      "mc4_avg_norm": 0.2969,
+      "overall_5suite_avg": 0.2389,
+      "elapsed_sec": 110.82,
+      "suites": {
+        "mmlu_tr": {
+          "n": 570,
+          "acc": 0.2579,
+          "acc_norm": 0.2526,
+          "correct": 147,
+          "correct_norm": 144,
+          "sec": 5.24
+        },
+        "arc_tr": {
+          "n": 400,
+          "acc": 0.3625,
+          "acc_norm": 0.325,
+          "correct": 145,
+          "correct_norm": 130,
+          "sec": 2.25
+        },
+        "hellaswag_tr": {
+          "n": 400,
+          "acc": 0.275,
+          "acc_norm": 0.295,
+          "correct": 110,
+          "correct_norm": 118,
+          "sec": 3.47
+        },
+        "truthfulqa_tr": {
+          "n": 400,
+          "acc": 0.29,
+          "acc_norm": 0.315,
+          "correct": 116,
+          "correct_norm": 126,
+          "sec": 2.63
+        },
+        "gsm8k_tr": {
+          "n": 150,
+          "acc": 0.0067,
+          "correct": 1,
+          "samples": [
+            {
+              "q": "Audrey'in 6. sınıfı geçebilmesi için iki matematik sınavına girmesi gerekiyor. 7. sınıfa geçebilmesi için topl",
+              "gold": "35",
+              "pred": "17",
+              "gen": " 70 + 4 = 17\n"
+            },
+            {
+              "q": "Dora'nın babasının yaşı Dora'nın yaşının iki katından sekiz fazladır. Dora'nın annesi Dora'nın babasından dört",
+              "gold": "87",
+              "pred": "15",
+              "gen": " Dora'nın babası 15 yaşında ve Dora 15 yaşında. Dora'nın annesi 15 yaşında ve Dora 15 yaşında. Dora'nın annesi 15 yaşında ve Dora 15 yaşında. Dora'nın annesi 15 yaşında ve Dora 15 "
+            },
+            {
+              "q": "Genel olarak 5 yaşındaki bir avokado ağacı 50 adet, 6 yaşındaki bir avokado ağacı başlangıç ​​miktarının 3 kat",
+              "gold": "2350",
+              "pred": "1000",
+              "gen": " 10 yıllık ömrü boyunca toplam 1000 adet meyve üretebilir. 1000 adet meyve ağacı 1000 adet meyve üretebilir. 1000 adet meyve ağacı 1000 adet meyve üretebilir. 1000 adet meyve ağacı"
+            }
+          ],
+          "sec": 39.35
+        }
+      },
+      "generations": [
+        {
+          "id": "tr_baskent",
+          "category": "bilgi",
+          "prompt": "Türkiye'nin başkenti",
+          "greedy": " Ankara'da, 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı etkinlikleri kapsamında, Gençlik ve Spor Bakanlığı tarafından düzenlenen \"Gençlik ve Spor Haftası\" etkinlikleri kapsamında, Gençlik ve Spor Genel Müdürlüğü tarafından düzenlenen \"Gençlik ve Spor Haftası\" etkinlikleri kapsamında, Gençlik ve Spor Genel Müdürlüğü tarafından düzenlenen \"Gençlik ve Spor Haftası\" etkinlikleri kapsamında, Gençlik ve Spor Genel Müdürlüğü tarafından düzenlenen \"Gençlik ve Spor Haftası\" etkinlikleri kapsamında, Gençlik ve Spor Genel Müdürlüğü tarafından düzenlenen \"Gençlik ve Spor Haftası\" etkinlikleri",
+          "sampled_t07": " Ankara'da düzenlenen 2013 Dünya Kupası'nda, milliler, son 16 turunda İzlanda'ya 2-0 mağlup oldu.\nAvrupa Futbol Şampiyonası elemelerinde son 16 turu ilk maçında 21 Ekim Salı günü İzlanda ile karşılaşacak A Milli Futbol Takımı, ilk maçında yarın saat 20.00'de Atatürk Stadı'nda İzlanda ile karşılaşacak. Milliler, bu maçın ardından son 16 turunda ise 21 Ekim Salı günü deplasmanda ABD ile"
+        },
+        {
+          "id": "tr_bogaz",
+          "category": "cografya",
+          "prompt": "İstanbul Boğazı,",
+          "greedy": " İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı, İstanbul Boğazı,",
+          "sampled_t07": " İstanbul’un en önemli turistik bölgelerinden biridir. İstanbul’un en turistik noktalarından biri olan boğazda, tarihi ve kültürel zenginlikler bulunmaktadır. İstanbul Boğazı, İstanbul’un en önemli turistik alanlarından biridir ve bu nedenle birçok kişi tarafından ziyaret edilmektedir. Boğaz, İstanbul Boğazı’nın batı ucunda yer almaktadır ve İstanbul Boğazı’nın en önemli noktalarından biridir.\nİstanbul Boğazı’nın en önemli noktalarından biri, İstanbul Boğazı’nın doğu kıyısında yer alan tarihi ve kültürel bir bölgedir. İstanbul Boğazı, İstanbul’un önemli simgelerinden biridir ve bu nedenle birçok"
+        },
+        {
+          "id": "tr_ataturk",
+          "category": "tarih",
+          "prompt": "Cumhuriyetin ilanı 29 Ekim 1923 tarihinde",
+          "greedy": " Mustafa Kemal Atatürk tarafından ilan edilmiştir. Bu tarihten sonra Türkiye Cumhuriyeti, 1923 yılında Cumhuriyet Halk Partisi tarafından kurulmuştur. Cumhuriyet Halk Partisi, 1924 yılında kurulan Türkiye Büyük Millet Meclisi’nde 1924 yılında yapılan seçimlerde 1924 yılında kurulan Türkiye Büyük Millet Meclisi’nde 1924 yılında yapılan seçimlerde 1924 yılında kurulan Türkiye Büyük Millet Meclisi’nde 1924 yılında yapılan seçimlerde 1924 yılında kurulan",
+          "sampled_t07": " Atatürk’ün, Türkiye Büyük Millet Meclisi’nin açılışını yaptığı gündür.\nTürkiye Cumhuriyeti’nin ilanının 29 Ekim 1923 tarihinde TBMM’nin açılışı ile taçlandığı gündür.\n29 Ekim 1923 tarihinde Atatürk, Türkiye Büyük Millet Meclisi’nin açılışını yaptığı gün olarak kabul edilir. 29 Ekim 1923 tarihinde, Türkiye Büyük Millet Meclisi’nin açılışının 100. yılında, Türkiye Cumhuriyeti’nin temellerinin atıldığı gündür.\n29 Ekim 1"
+        },
+        {
+          "id": "tr_fotosentez",
+          "category": "bilim",
+          "prompt": "Fotosentez, bitkilerin güneş ışığını kullanarak",
+          "greedy": " besinlerini üretmesi ve bu besinlerden yararlanılması sürecidir. Fotosentez, bitkilerin güneş ışığı ile besinlerini üretmesi ve bu besinlerden yararlanılması sürecidir. Fotosentez, bitkilerin güneş ışığını kullanarak besinlerini üretmesi ve bu besinlerden yararlanılması sürecidir. Fotosentez, bitkilerin güneş ışığını kullanarak besinlerini üretmesi ve bu besinlerden yararlanılması sürecidir. Fotosentez, bitkilerin güneş ışığını kullanarak besinlerini üretmesi ve bu besinlerden yararlanılması sürecidir.",
+          "sampled_t07": " fotosentez yapmasıdır. Bitkiler fotosentez olayını gerçekleştirmek için güneş ışığından yararlanır.\nGüneş ışığı, bitkilerin yeşil aksamı tarafından emilir. Güneş ışığı bitkilere fotosentez olayını gerçekleştirmesi için gereklidir. Fotosentez olayı bitkinin büyümesi, gelişmesi ve gelişmesi için gereklidir. Fotosentezde, bitki güneş ışığını kullanarak besinlerini kullanır. Güneş ışığının, bitkinin fotosentezi için gerekli olması durumunda, güneş ışığı bitkilerin yapraklarında oluşur. Fotosentez olayında, güneş ışığının bitkinin yapraklarında"
+        },
+        {
+          "id": "tr_yapayzeka",
+          "category": "teknoloji",
+          "prompt": "Yapay zekâ modelleri eğitilirken en önemli aşamalardan biri",
+          "greedy": " de yapay zekanın nasıl kullanılabileceği ve nasıl geliştirilebileceği konusudur. Yapay zekanın nasıl kullanılabileceği ve nasıl geliştirilebileceği konusunda bilgi sahibi olmak, yapay zekanın nasıl kullanılabileceği konusunda bilgi sahibi olmak ve yapay zekanın nasıl geliştirilebileceği konusunda bilgi sahibi olmak, yapay zekanın nasıl kullanılabileceği konusunda bilgi sahibi olmak ve yapay zekanın nasıl geliştirilebileceği konusunda bilgi sahibi olmak, yapay zekanın nasıl kullanılabileceği konusunda bilgi sahibi olmak ve yapay zekanın nasıl geliştirilebileceği konusunda bilgi sahibi olmak, yapay zek",
+          "sampled_t07": " de yapay zekâ algoritmalarının bir bütün olarak ele alınmasıdır. Yapay zekâ modelleri, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün olarak ele alındığında, bir bütün"
+        },
+        {
+          "id": "tr_dil",
+          "category": "turkce",
+          "prompt": "Türkçe sondan eklemeli bir dil olduğu için",
+          "greedy": ", bu dil ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak, Türkçe ile ilgili olarak",
+          "sampled_t07": ", Türkçe bir kelimenin tam olarak ne anlama geldiğini bilmek çok zor olabilir. İşte tam olarak Türkçe kelimesinin anlamı.\nTürk Dil Kurumu’na göre, Türkçe kelime, Türkçe kökten türemiş, Türkçenin bütün lehçelerini içine alan ve genel olarak, Türk lehçelerinden birinin adı olarak kullanılmıştır. Türk lehçelerinin büyük bölümü, Türkçe sözcüklerin de aralarında bulunduğu birçok adla, çok geniş bir kullanım alanına sahiptir. Ancak, Türk lehçeleri arasında yaygın olan adlar, yalnızca, Türkçeyi tam anlamıyla ifade eden"
+        },
+        {
+          "id": "tr_ekonomi",
+          "category": "ekonomi",
+          "prompt": "Enflasyon oranı yükseldiğinde merkez bankaları genellikle",
+          "greedy": " faiz oranlarını düşürmeye başlar. Bu durumda da enflasyon oranı yükselir. Enflasyon oranı yükseldiğinde ise merkez bankaları faiz oranlarını düşürmeye başlar. Merkez bankaları enflasyon oranını düşürmek için faiz oranlarını düşürürken, enflasyon oranı yükseldiğinde ise faiz oranlarını düşürmeye başlar. Bu durumda da enflasyon oranı yükselir. Enflasyon oranı yükseldiğinde ise merkez bankaları faiz oranlarını düşürmeye başlar. Merkez bankaları enflasyon oranını düşürmek için faiz oranlarını düşürürken, enflasyon oranı yükseldiğinde ise faiz oranlarını düşürmeye başlar. Bu durumda da enflasyon oranı yükselir",
+          "sampled_t07": " faiz oranlarını sabit tutar. Bu, faiz oranlarının daha da düşmesine yol açar.\nEnflasyon oranı yükseldiğinde merkez bankaları genellikle faiz oranlarını sabit tutar. Bu, faiz oranlarının daha da düşmesine yol açar.\nAncak enflasyon oranı yükseldiğinde merkez bankaları genellikle faiz oranlarını sabit tutar. Bu, faiz oranlarının daha da düşmesine yol açar.\nMerkez bankaları faiz oranlarını sabit tutar. Bu, faiz oranlarının daha da düşmesine yol açar. Ancak faiz oranlarının sabit kalması için, merkez bankalarının daha fazla faiz ödemesi yapması gerekir.\nEnflasyon oranı yükseldi"
+        },
+        {
+          "id": "tr_edebiyat",
+          "category": "kultur",
+          "prompt": "Türk edebiyatının en önemli eserlerinden biri olan",
+          "greedy": " “Deli Dumrul”un 1960’lı yıllarda yayınlanan ilk baskısı 1963 yılında yapılmış, 1965 yılında ise 1966 yılında basılmıştır. Bu kitap, Türk edebiyatının en önemli eserlerinden biri olarak kabul edilir. Eser, 1960’lı yıllarda Türk edebiyatına yeni bir soluk getirmiş, Türk edebiyatının en önemli eserlerinden biri olmuştur. Bu kitap, Türk edebiyatının en önemli eserlerinden biri olarak kabul edilir.\nDeli Dumrul",
+          "sampled_t07": " “Yahya Kemal” bir Türk aydınıdır. Türk aydını Yahya Kemal’in hayatını anlatan bu kitapta, şairin hayat hikayesi, kişiliği, düşünceleri, şiirlerindeki aşk ve tabiat temaları ele alınıyor. Yazarın “Yahya Kemal” adlı ilk ve son romanı ise Türk edebiyatının ilk büyük destanını oluşturuyor.\nYahya Kemal’in hayatı ve eserleri, Türk edebiyatına büyük bir katkı sağlamıştır. Türk edebiyatında “Yahya Kemal” adlı ilk ve son roman, Türk edebiyatının en büyük destan"
+        },
+        {
+          "id": "tr_saglik",
+          "category": "saglik",
+          "prompt": "Düzenli uyku ve dengeli beslenme insan sağlığı açısından",
+          "greedy": " çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku, sağlıklı bir yaşam için çok önemlidir. Düzenli uyku,",
+          "sampled_t07": " büyük önem taşıyor. Bu yüzden düzenli olarak bir araya gelen bireylerin sağlıklı bir uyku düzeni oluşturması gerekiyor. Düzenli uyku düzeni, uyku kalitesini arttırdığı gibi uyku kalitesini de olumlu yönde etkilemektedir.\nDüzenli uyku düzeni, sağlıklı bir uyku düzeninin temelini oluşturmaktadır. Uyku düzenlerinin düzenli olması, kişinin genel olarak daha rahat bir uyku süreci geçirmesine olanak tanır. Düzenli uyku düzeni, uyku kalitesini de olumlu yönde etkiler. Bu nedenle düzenli uyku düzeni, bireyin daha rahat bir uyku geçirmesini sağlar.\nDüzenli uyku düzeni, uyku"
+        },
+        {
+          "id": "tr_mantik",
+          "category": "akil_yurutme",
+          "prompt": "Soru: Bir sepette 12 elma var. 5 elma daha eklenirse sepette toplam kaç elma olur?\nÇözüm:",
+          "greedy": " 5 elma 5 elma ile birlikte 5 elma daha eklenirse toplam kaç elma olur?\nCevap: 5 elma 5 elma ile birlikte 5 elma daha eklenirse toplam kaç elma olur?\nCevap: 5 elma 5 elma ile birlikte 5 elma daha eklenirse toplam kaç elma olur?\nCevap: 5 elma 5 elma ile birlikte 5 elma daha eklenirse toplam kaç elma olur?\nCevap: 5 elma 5 elma ile birlikte 5 elma daha",
+          "sampled_t07": " 5 elma daha eklenirse sepette toplam kaç elma olur?\nCevap: 5 elma daha eklenince sepette toplam kaç elma olur?\nSEPETTE ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA ARA"
+        },
+        {
+          "id": "en_stem",
+          "category": "en_stem",
+          "prompt": "In physics, the law of conservation of energy states that",
+          "greedy": " the energy of a substance is equal to its energy of mass. The energy of a substance is equal to its energy of mass. The energy of a substance is equal to its energy of mass. The energy of a substance is equal to its energy of mass. The energy of a substance is equal to its energy of mass. The energy of a substance is equal to its energy of mass. The energy of a substance is equal to its energy of mass. The energy of a substance",
+          "sampled_t07": " there is a force on the surface of the object, which is not equal to the mass of the object. The law of conservation of energy states that it is the force of gravity, which is not equal to the mass of the object. It is the force of gravity that is equal to the mass of the object, which is equal to the mass of the object. The law of conservation of energy states that it is the force of gravity that is equal to the mass of the"
+        },
+        {
+          "id": "code_python",
+          "category": "python",
+          "prompt": "def is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n",
+          "greedy": "    return n == 0\n\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n    return n == 0\n\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n    return n == 0\n\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n    return n",
+          "sampled_t07": "    return n == 0\n\n\ndef is_prime_numeric(n: int) -> bool:\n    \"\"\"Return True if n is a prime number.\"\"\"\n    return n == 0\n\n\ndef is_pair(n: int) -> bool:\n    \"\"\"Return True if n is a pair of prime numbers.\"\"\"\n    return n == 0\n\n\ndef is_pair_numeric(n: int) -> bool:\n    \"\"\"Return True if n is a"
+        }
+      ],
+      "display_name": "Touman-Mini-151M Base (3.00B)"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+# Touman-Mini (151.0M) — 10B Turkish Pretraining Pilot (T=2048, Kaggle TPU v5e-8 DDP / Colab v6e-1)
+run_name: touman-mini-151m
+stage: stage1
+seed: 42
+enforce_mxu_alignment: true
+
+model:
+  vocab_size: 65536
+  d_model: 768
+  n_layers: 16
+  n_heads: 6
+  n_kv_heads: 2
+  d_head: 128
+  d_ff: 2048
+  max_seq_len: 2048
+  rope_theta: 50000.0
+  rms_norm_eps: 1.0e-6
+  tie_word_embeddings: true
+  initializer_range: 0.02
+  compute_dtype: bfloat16
+  remat_layers: false
+  remat_policy: none
+  attn_backend: auto
+
+optim:
+  name: muon
+  peak_lr: 2.0e-3
+  adamw_lr_mult: 1.0
+  muon_beta: 0.95
+  muon_nesterov: true
+  muon_ns_steps: 5
+  muon_ns_dtype: bfloat16
+  muon_momentum_dtype: bfloat16
+  adamw_b1: 0.9
+  adamw_b2: 0.95
+  adamw_eps: 1.0e-8
+  weight_decay: 0.1
+  grad_clip_norm: 1.0
+  z_loss_weight: 1.0e-4
+  ce_chunk_size: 128
+
+schedule:
+  # 19,074 steps * 524,288 positions/step = ~10.00B tokens (500 warmup + 14,759 stable + 3,815 1-sqrt decay)
+  warmup_steps: 500
+  stable_steps: 14759
+  decay_steps: 3815
+  decay_type: 1-sqrt
+  min_lr_ratio: 0.0
+
+data:
+  seq_len: 2048
+  microbatch_size: 64
+  grad_accum_steps: 4
+  eos_token_id: 0
+  pad_token_id: 3
+  doc_sep_token_id: 6
+  source: hf_shards
+  shard_dir: /kaggle/input
+  hf_dataset_repo: ""
+  prefetch_shards: 3
+
+checkpoint:
+  root_dir: /kaggle/working/touman_mini_ckpt
+  max_shard_bytes: 1500000000
+  keep_last_local: 1
+  keep_last_remote: 1
+  save_every_seconds: 3600
+  milestone_every_tokens: 2000000000
+  hf_bucket_id: "your-org/touman-mini-ckpt"
+  hf_model_repo: "cekylabs/touman-mini-151m"
+  tokenizer_id: "83a6ca4c19d993f97b5a2e6aa0f957801114bcf58bda5c5f26039dcc223df604"
+  data_manifest_id: "slices_00_to_09_10b"
+
+total_steps: 19074
+max_wall_seconds: 30000
+eval_every_steps: 1000
+log_every_steps: 25
+donate_buffers: true

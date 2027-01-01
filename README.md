@@ -2,6 +2,8 @@
 
 > **A 151M-parameter Turkish language model trained from scratch on 3.85 billion tokens by a 21-year-old computer programming graduate working shifts at a factory in Türkiye.**
 
+[Touman Mini · Resmî proje sayfası / Official project page](https://cekylabs.eraycicek.dev/projeler/touman-mini/)
+
 <p align="center">
   <a href="https://huggingface.co/cekylabs/touman-mini-151m-base"><img src="https://img.shields.io/badge/Hugging_Face-cekylabs%2Ftouman--mini--151m--base-ffd21e.svg" alt="Hugging Face Model" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0" /></a>
